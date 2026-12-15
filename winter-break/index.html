@@ -151,4 +151,43 @@ function gift(i){
 }
 if(location.hash==='#gifts')lodge()
 
-</script></html>
+</script><style>
+@media (min-aspect-ratio: 6/5), (min-width:801px){
+html,body{margin:0;overflow:hidden}
+#scene{position:fixed;left:50%;top:50%;width:1040px;transform-origin:center;transform:translate(-50%,-50%) scale(var(--fit,1));font-size:19px}
+#scene header{padding:5px 24px;background:none}
+#scene header strong{font-size:27px}
+#scene header button{font-size:16px;padding:6px 12px}
+#scene main{display:grid;grid-template-columns:36% 62%;width:96%;gap:2%;min-height:0;margin:auto}
+#scene aside{display:flex;align-self:stretch;padding:23px 0 25px;gap:25px}
+#scene h1{display:block;font-size:56px}
+#scene h1 span{display:block;font-size:1.2em}
+#scene h1 small{font-size:16px}
+#scene .glass{font-size:17px;padding:12px}
+#scene #locks b{height:38px;width:36px;font-size:21px}
+#scene article{box-sizing:border-box;max-width:none;margin:4px 0 16px;padding:17px 23px;border-radius:23px;font-size:19px;line-height:1.23}
+#scene h2{font-size:27px;margin:7px 0}
+#scene p{margin:6px 0 9px}
+#scene .eq{margin:10px 0;padding:7px;font-size:25px;line-height:1.18}
+#scene .eq:before{font-size:62px}
+#scene button,#scene input{padding:8px 13px}
+#scene #choices{gap:7px}
+#scene #choices button{padding:6px 12px}
+#scene #choices i{height:29px;width:29px}
+#scene #msg,#scene #tip{font-size:17px;margin-top:8px;padding:7px 10px}
+#scene footer{margin-top:10px}
+#scene #dial{margin:8px 0;padding:6px}
+#scene #pad button{padding:5px}
+#scene #response{margin-top:9px}
+}
+dialog{max-height:94dvh;overflow:auto}
+</style>
+<script>
+const view=document.createElement('div');view.id='scene';document.body.prepend(view);view.append(document.querySelector('header'),document.querySelector('main'))
+function fitScene(){
+const ratio=Math.min(innerWidth/1040,innerHeight/(view.offsetHeight+8),1.6)
+view.style.setProperty('--fit',ratio)
+}
+new ResizeObserver(fitScene).observe(view);window.addEventListener('resize',fitScene);fitScene()
+</script>
+</html>
