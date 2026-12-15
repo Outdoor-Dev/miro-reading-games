@@ -127,13 +127,13 @@ let prizes=gifts.map(()=>({a:[],hint:false,won:false}))
 function giftReport(){return prizes.some(p=>p.a.length||p.hint)?'\n\nMystery gifts\n'+prizes.map((p,i)=>gifts[i][1]+' — '+(p.won?'Solved':p.a.length?'In progress':'Pending')+(p.hint?' • Hint used':'')+(p.a.length?'\nAnswers: '+p.a.join(' → '):'')).join('\n\n'):''}
 function giftBar(){
  mission.textContent='Lodge rewards • '+prizes.filter(p=>p.won).length+' / 4'
- locks.innerHTML=prizes.map((p,i)=>'<b class="'+(p.won?'got':'')+'">'+(p.won?gifts[i][6]:'?')+'</b>').join('')
+ locks.innerHTML=prizes.map((p,i)=>'<b class="'+(p.won?'got':'')+'">'+(p.won?gifts[i][7]:'?')+'</b>').join('')
 }
 function lodge(){
  giftBar()
  const ready=prizes.slice(0,3).every(p=>p.won)
  card.innerHTML=`<div class=tag>Après-ski • Team challenge</div><h2>${prizes[3].won?'Summit champions!':'Mystery gifts'}</h2><p>Take turns choosing a gift. Everyone solves on paper. Collect three rewards to open the secret challenge.</p>
- <div style="display:flex;gap:8px">${gifts.slice(0,3).map((g,i)=>`<button style="flex:1;min-width:0;padding:12px 2px;background:${['#dbfff3','#ffe5f0','#fff1bc'][i]}" onclick="gift(${i})">${prizes[i].won?'<div style="font-size:44px">'+g[6]+'</div>':`<svg viewBox="0 0 100 95" width="92%"><g fill="${['#0f9386','#de4574','#e89522'][i]}"><rect x="14" y="38" width="72" height="51" rx="6"/><rect x="9" y="27" width="82" height="19" rx="5"/><path d="M50 28Q11 24 27 9Q40 0 50 28Q60 0 73 9Q89 24 50 28" fill="none" stroke="#142d58" stroke-width="6"/></g><path stroke="#142d58" stroke-width="13" d="M50 27V89"/><path stroke="#12234d44" stroke-width="4" d="M14 47H86"/></svg>`}${g[0]}${prizes[i].won?' ✓':''}</button>`).join('')}</div>
+ <div style="display:flex;gap:8px">${gifts.slice(0,3).map((g,i)=>`<button style="flex:1;min-width:0;padding:12px 2px;background:${['#dbfff3','#ffe5f0','#fff1bc'][i]}" onclick="gift(${i})">${prizes[i].won?'<div style="font-size:clamp(30px,5vw,44px);display:grid;place-items:center;aspect-ratio:100/95;width:92%;margin:auto">'+g[7]+'</div>':`<svg viewBox="0 0 100 95" width="92%"><g fill="${['#0f9386','#de4574','#e89522'][i]}"><rect x="14" y="38" width="72" height="51" rx="6"/><rect x="9" y="27" width="82" height="19" rx="5"/><path d="M50 28Q11 24 27 9Q40 0 50 28Q60 0 73 9Q89 24 50 28" fill="none" stroke="#142d58" stroke-width="6"/></g><path stroke="#142d58" stroke-width="13" d="M50 27V89"/><path stroke="#12234d44" stroke-width="4" d="M14 47H86"/></svg>`}${g[0]}${prizes[i].won?' ✓':''}</button>`).join('')}</div>
  <button style="margin-top:16px;width:100%" ${ready?'class=go onclick="gift(3)"':'disabled'}>${ready?prizes[3].won?'🏆 View final reward':'★ Open secret challenge':'🔒 Secret challenge'}</button>
  <footer><button onclick="report()">Results</button><button onclick="${accepted?'finish()':'resetBox.showModal()'}">${accepted?'Back to lift':'Start full game'}</button></footer>`
 }
