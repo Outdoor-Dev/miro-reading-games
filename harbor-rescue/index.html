@@ -1,0 +1,70 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Harbor Rescue • Reading Crew</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05182c;color:#fff;font:600 18px/1.35 system-ui,sans-serif;text-align:center}main{max-width:1100px;margin:auto;padding:12px}nav,.row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}nav{justify-content:space-between;margin-bottom:12px}button{font:inherit;border:0;border-radius:14px;background:#ffda60;color:#092342;padding:13px 24px;cursor:pointer;box-shadow:0 5px #c68b29;transition:.15s}button:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.1)}button:disabled{cursor:default}button:focus-visible{outline:4px solid #ff9459}nav button,.quiet{font-size:14px;color:#bce7fa;background:#153451;box-shadow:none;padding:9px 13px}small,b{letter-spacing:2px;font-size:13px;color:#69e4e1;text-transform:uppercase}section{border-radius:26px;background:#0c2946;overflow:hidden;border:1px solid #245373;padding-bottom:28px}svg{width:100%;display:block}#boat{transition:transform .7s}#bob{animation:bob 2s infinite ease-in-out alternate}@keyframes bob{to{transform:translateY(-5px) rotate(-2deg)}}h1{font-size:clamp(44px,8vw,98px);letter-spacing:-.055em;line-height:1;margin:14px 0 30px;font-weight:1000;text-transform:uppercase;font-style:italic;text-shadow:0 6px #11466a}h1 span{color:#ffda60}article{padding:20px 4% 4px}h2{font-size:clamp(25px,3.3vw,40px);line-height:1.2;margin:16px auto 24px;max-width:850px}p{margin:14px 0;color:#c2def3}.choices{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;margin:0 auto 21px}.choices button{font-size:clamp(22px,3vw,34px);background:#f4fbff;box-shadow:0 5px #86b3c9;padding:14px 4px}.choices button.bad{background:#ffb5a8;box-shadow:0 5px #bb6060}.choices button.good{background:#6af3c2;box-shadow:0 5px #119280}.turn{background:#ffda60;color:#092342;padding:6px 15px;border-radius:100px;letter-spacing:1px}.alt{background:#6af3e0}.play svg{max-height:29vh}strong{color:#ffda60}dialog{border:0;border-radius:20px;max-width:min(96vw,950px);width:850px;color:#0d2943}dialog::backdrop{background:#00152cd9}table{width:100%;font-size:14px;border-collapse:collapse;text-align:left}td,th{padding:7px;border-bottom:1px solid #abc}dialog p{color:#143657}i{position:fixed;top:45%;left:50%;width:10px;height:16px;pointer-events:none;animation:burst 2s forwards}@keyframes burst{45%{transform:translate(var(--x),var(--y)) rotate(380deg)}100%{transform:translate(var(--x),65vh) rotate(800deg);opacity:0}}@media(max-width:660px){.choices{grid-template-columns:1fr 1fr}nav b{display:none}body{font-size:16px}}@media print{main,i{display:none}dialog[open]{position:static;overflow:visible;max-height:none;width:100%;max-width:none}dialog button{display:none}td{padding:3px}}
+</style>
+<main><nav><b>✦ &nbsp; Harbor Patrol &nbsp; / &nbsp; 07</b><div class=row><button id=sound onclick="soundToggle()">Sound on</button><button onclick="results()">Teacher results</button><button title="Clear answers and start at question 1" onclick="restartMission()">↻ Restart</button></div></nav>
+<section id=scene>
+<svg viewBox="0 0 1000 250" aria-label="A rescue boat heading toward a lighthouse and a stranded pup">
+<defs><linearGradient id=sky x2="0" y2="1"><stop stop-color="#374a99"/><stop offset=".58" stop-color="#fa8592"/><stop offset="1" stop-color="#ffce7b"/></linearGradient><linearGradient id=sea x2="0" y2="1"><stop stop-color="#1ba6b6"/><stop offset="1" stop-color="#0c2946"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H1000V167H0Z"/><circle cx="657" cy="129" r="69" fill="#ffe898"/>
+<path fill="#9b6090" d="M0 77L104 118 230 80 380 145 514 119 591 160 780 122 900 150 1000 90V180H0Z"/>
+<path fill="#333f76" d="M0 80L96 132 196 114 315 164H0M690 164L830 117 875 137 1000 93V165Z"/>
+<path stroke="#233359" stroke-width="4" fill="none" d="M427 62q12 -3 20 8q4 -12 17 -14M480 40q8 -2 14 6q4 -10 14 -12M520 78q8 -2 14 6q4 -10 14 -12"/>
+<path fill="url(#sea)" d="M0 156Q180 149 355 157T689 156T1000 156V250H0Z"/>
+<path stroke="#ffdb99" stroke-width="4" stroke-linecap="round" d="M597 161h114m-91 8h71m-85 9h63m-31 9h58m-73 12h45m-16 12h22"/>
+<path fill="#132e4b" d="M770 172l36 -33 66 -14 39 6 52 -22 37 7v70Z"/>
+<g transform="translate(893 12)"><path fill="#fffadc" d="M-13 46H13L25 126H-25Z"/><path fill="#fc5640" d="M-15 60H15L18 80H-18ZM-21 100H21L24 120H-24Z"/><path fill="#132e4b" d="M-22 47H22V53H-22ZM-15 46V21H15V46ZM-22 21L0 3 22 21Z"/><path fill="#fff48e" d="M-10 25H10V42H-10Z"/><path fill="#fff8a3" opacity=".47" d="M-10 25L-330 0V87L-10 42Z"/></g>
+<g id=pup transform="translate(812 125)"><path fill="#ffba60" d="M-15 27V0Q0 -23 15 0V27Z"/><path fill="#763e36" d="M-8 -6Q-26 -11 -21 10Q-14 14 -8 -6M8 -6Q26 -11 21 10Q14 14 8 -6"/><circle cx="-6" cy="3" r="2"/><circle cx="6" cy="3" r="2"/><ellipse cy="11" rx="8" ry="6" fill="white"/><circle cy="8" r="3"/><rect x="-18" y="19" width="36" height="10" rx="5" fill="#ff6233"/></g>
+<g id=boat><g id=bob><path fill="#adfffa" d="M-93 19L-129 4 -109 17 -161 15 -96 27H65L91 18Z"/><path stroke="#0b2944" stroke-width="5" d="M-23 -37V-79"/><path fill="#ffda60" d="M-23 -79L-58 -69 -23 -62Z"/><path fill="#fffbdb" d="M-55 -7V-47H15L38 -7Z"/><path fill="#163653" d="M-47 -40H-19V-17H-47ZM-12 -40H11L24 -17H-12Z"/><path fill="#ff6137" d="M-64 -53H23V-46H-64ZM-90 -10H9L86 -23 55 24H-76Z"/><path fill="#102440" d="M-84 9H64L53 26H-77Z"/><path fill="white" d="M15 -8L36 -12 23 8H3Z"/><circle cx="-43" r="14" fill="#ff6039" stroke="white" stroke-width="7" stroke-dasharray="11 11"/></g></g>
+<path stroke="#6ee6e7" opacity=".7" stroke-width="4" stroke-linecap="round" d="M27 218h97m40 11h59m64 -57h35m-6 43h72m37 -27h49m77 33h32m209 -9h83m26 -15h58"/>
+</svg><article id=card aria-live=polite></article></section></main><dialog id=report></dialog>
+<script>
+const $=id=>document.getElementById(id),card=$('card'),deck=[];
+function add(prompt,words,note='',hint=''){let a=words.split(' ');deck.push({prompt,a,key:a[0],note,hint})}
+add('A bull has one on each side of its head.','horn thorn corn');
+add('I have teeth, but I help YOU eat.','fork cork fort');
+add('Thunder, lightning and heavy rain!','storm sport short');
+add('Watch out! This can prick you on a rose stem.','thorn horn torn');
+add('You wear these on your legs on a hot day.','shorts sports storms');
+add('You can eat this on the cob.','corn cord cork');
+add('Which word rhymes with horn?','born bone form','bone · born · part · port · foam · form');
+add('Which word names an animal?','horse horn cork','sort · sport · corn · cork · horn · horse');
+add('Which word is a direction?','north worn short','north · worn · thorn · or · torn · short');
+add('Which word means a storm with snow?','snowstorm passport airport','for · forgot · port · passport · storm · snowstorm');
+let bank=['school','does','sentence','give'];
+['I do my work at ____.','____ Jake have a pencil for me?','I write each ____ on one line.','I ____ my story to Miss Kim.'].forEach((p,i)=>add(p,[bank[i],...bank.filter(w=>w!=bank[i])].map(w=>i==1?w[0].toUpperCase()+w.slice(1):w).join(' ')));
+add('What can seal a bottle?','cork fork corn','Find the first rung');
+add('You use it to plug in a lamp.','cord corn core','cork','Change the last letter.');
+add('A yellow vegetable.','corn cork cord','cord','Change the last letter.');
+add('A ripped piece of paper is ____.','torn horn worn','corn','Change the first letter.');
+add('An instrument you blow.','horn corn torn','torn','Change the first letter.');
+add('A prickly part of a plant.','thorn shorn horn','horn','Add a letter at the beginning.');
+for(let [p,w] of [['We heard a loud st___m.','or'],['I ride a wave on my surfb___d.','oar'],['We walked along the sh___.','ore'],['The lion can r___.','oar'],['I bought milk at the st___.','ore'],['Use a f___k to eat.','or']])add(p,[w,...['or','oar','ore'].filter(x=>x!=w)].join(' '));
+let i,tries,chosen,locked,enabled=true,ctx;
+function beep(notes){if(!enabled)return;try{ctx=ctx||new AudioContext();ctx.resume();notes.forEach((f,j)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.11;o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.085,t);g.gain.exponentialRampToValueAtTime(.0001,t+.27);o.start(t);o.stop(t+.28)})}catch{}}
+function soundToggle(){enabled=!enabled;$('sound').textContent=enabled?'Sound on':'Sound off';beep([580,740])}
+function move(n){$('pup').setAttribute('transform',n>=20?'translate(740 136)':'translate(812 125)');$('boat').setAttribute('transform','translate('+(130+570*Math.min(n,20)/20)+' 181)')}
+function restartMission(){
+if($('report').open)$('report').close();
+document.querySelectorAll('body > i').forEach(el=>el.remove());
+reset();play();window.scrollTo(0,0)
+}
+function preview(){
+$('scene').className='play';
+card.innerHTML='<small>Radio check • One sound, three spellings</small><h2>What sounds the same?</h2><div class="row" style="gap:5vw;font-size:clamp(29px,5vw,60px)"> <div>f<strong>or</strong>k</div><div>b<strong>oar</strong>d</div><div>sh<strong>ore</strong></div></div><p>Read each word. Spell the gold letters.</p><button onclick="play()">Launch boat ▶</button>'
+}
+function reset(){i=0;tries=[];chosen=[];locked=false;move(0);$('scene').className='';card.innerHTML='<small>Mission 02 &nbsp; • &nbsp; Save the stranded pup</small><h1>Harbor <span>Rescue</span></h1><button onclick="beep([392,523,784]);preview()">Start mission ▶</button>'}
+function play(){locked=false;chosen=[];$('scene').className='play';let q=deck[i],r=i<6?0:i<10?1:i<14?2:i<20?3:4;
+let opts=q.a.slice();for(let k=opts.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[opts[j],opts[k]]=[opts[k],opts[j]]}
+card.innerHTML='<div class=row><b class="turn '+(i%2?'alt':'')+'">Player '+(i%2+1)+'</b><small>'+['01 • Solve the clue','02 • Read the row','03 • Super Words','04 • Word ladder','Bonus • Fill the gap'][r]+' &nbsp; '+(i<20?(i+1)+' / 20':(i-19)+' / 6')+'</small></div>'+(q.note?'<p style="font-size:1.25em"><strong>'+q.note+'</strong> '+q.hint+'</p>':'')+'<h2>'+q.prompt+'</h2><div class=choices style="--n:'+opts.length+'">'+opts.map(w=>'<button onclick="answer(this)">'+w+'</button>').join('')+'</div><div id=msg>Read it aloud. Then choose.</div>'}
+function answer(btn){if(locked||btn.disabled)return;let w=btn.textContent,q=deck[i];chosen.push(w);btn.disabled=true;
+if(w!=q.key){btn.className='bad';beep([245,196]);$('msg').innerHTML='Try again. '+(q.hint||'Read the clue one more time.');return}
+locked=true;btn.className='good';tries.push(chosen.slice());move(i+1);beep([440,660,880]);$('msg').innerHTML='<div class=row><span>'+ (i>=20?q.prompt.replace('___',w):i>=15?'Which letter changed or was added?':i>=10?'Read the whole sentence.':i>=6?'Use it in a sentence.':'Spell it aloud.')+'</span><button onclick="next()">Continue →</button></div>'}
+function next(){if(!locked)return;locked=false;chosen=[];i++;if(i===20||i===26){finish();return}
+if([6,10,14].includes(i)){card.innerHTML='<small>Crew reward • Both players get a turn</small><h2>'+({6:'Strike a pose. Everyone copies you!',10:'Pick a voice for your teacher. Robot or sports announcer?',14:'Make a three-beat rhythm. Can the crew copy it?'})[i]+'</h2>'+(i==10?'<p>“Does your school have a sports club?”<br>“Give me time to write a short sentence.”</p>':'')+'<button onclick="play()">Back to the rescue →</button>';beep([523,659,784,1047]);return}play()}
+function finish(){card.innerHTML='<small>'+ (i===20?'Pup safely aboard':'Bonus complete')+'</small><h1>Rescue <span>complete!</span></h1><div class=row><button onclick="results()">Teacher results</button>'+(i===20?'<button onclick="play()">Bonus round ▶</button>':'')+'<button class=quiet onclick="restartMission()">Play again</button></div>';beep([392,523,659,784,1047,784,1047]);for(let j=0;j<120;j++){let e=document.createElement('i');e.style.cssText='--x:'+(Math.random()*110-55)+'vw;--y:'+(-Math.random()*65)+'vh;background:'+['#ffda60','#46ebde','#fc6e86','#fff'][j%4]+';animation-delay:'+Math.random()*.35+'s';document.body.append(e);setTimeout(()=>e.remove(),2500)}}
+function results(){let data=tries.slice();if(chosen.length&&!locked&&i===tries.length)data.push(chosen);
+let rows=data.map((a,j)=>[j+1,1+j%2,deck[j].prompt,a.join(' → '),deck[j].key,a[0]===deck[j].key?'First try':j<tries.length?'Retry':'Open']);
+let table=[['#','Player','Clue','Answers','Key','Result'],...rows];$('report').innerHTML='<div class=row><button onclick="document.getElementById(\'report\').close()">Back</button><button onclick="window.print()">Print / Save PDF</button><button id=save>Save CSV</button><button title="Clear answers and start at question 1" onclick="restartMission()">↻ Restart</button></div><p>'+[1,2].map(p=>{let a=rows.filter(x=>x[1]==p);return 'Player '+p+' • '+a.filter(x=>x[5]=='First try').length+'/'+a.length+' first try'}).join(' &nbsp; | &nbsp; ')+'</p><table>'+table.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';$('save').onclick=()=>{let a=document.createElement('a');a.download='Harbor-Results.csv';a.href=URL.createObjectURL(new Blob([table.map(row=>row.map(x=>'"'+x+'"').join(',')).join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};$('report').showModal()}
+reset()
+</script></html>
