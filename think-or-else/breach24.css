@@ -44,3 +44,8 @@ body.combat24{overflow:hidden}
 #arena24 .status24{border:1px solid #f95ec9;box-shadow:0 0 12px #ff26be73;background:#120638e8;color:#fff}
 #arena24 .radar24{box-shadow:0 0 18px #28ffff55,inset 0 0 10px #7832ff;border-color:#48fffe}
 #arena24 .aim24{outline:1px solid #180730;box-shadow:0 0 12px #20faff}
+.bonus24 small{display:flex;align-items:center;gap:7px;color:#deff53;font:900 clamp(14px,1.3vw,18px)/1.2 system-ui;text-transform:uppercase}
+.bonus24 h3{font-size:20px;color:#fff}.bonus24 .round27{display:inline-block;font:bold 13px system-ui;color:#d4fffe;margin:6px}
+#panel .bonus24 #play24{background:#dfff53;color:#1a0932;border:2px solid #edff98;box-shadow:0 2px 14px #cfff4433}
+#panel .bonus24+#advance{background:#261545;color:#b3fff9;border:1px solid #64ded6}
+@media(prefers-reduced-motion:no-preference){.bonus24{animation:unlock27 .44s ease-out}@keyframes unlock27{0%{transform:scale(.95);opacity:.3}65%{transform:scale(1.015);box-shadow:0 0 18px #60ffff80}100%{transform:scale(1)}}}

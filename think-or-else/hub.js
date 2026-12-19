@@ -16,8 +16,8 @@ function filter(){
  const lang=tabs[2].getAttribute('aria-pressed')==='true';
  $('#later').hidden=!lang;$('.cards').hidden=lang;skill.parentElement.hidden=lang;
  all('#missions article').forEach((card,i)=>{card.hidden=skill.selectedIndex>0&&skill.selectedIndex!==i+1;card.querySelector('.grades').textContent=grade.value?'Grade '+grade.value:'Grades 2–5'});
- $('#dive').href='bermuda.html?v=26'+(grade.value?'&grade='+grade.value:'');
- $('#launch').href='area51.html?v=26'+(grade.value?'&grade='+grade.value:'')
+ $('#dive').href='bermuda.html?v=27'+(grade.value?'&grade='+grade.value:'');
+ $('#launch').href='area51.html?v=27'+(grade.value?'&grade='+grade.value:'')
 }
 tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));filter()});
 $('#toMath').onclick=()=>{skill.selectedIndex=0;tabs[1].click()};

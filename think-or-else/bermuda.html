@@ -270,7 +270,7 @@ body.reduce-motion *{animation-duration:0.15s!important;animation-delay:0s!impor
  @keyframes wave23{50%{transform:translateY(11px) rotate(7deg)}}@keyframes away23{to{transform:translateY(-105%);opacity:0}}
  @media(prefers-reduced-motion:reduce){.float23,.mending .gag23{animation:none}}
  .reduce-motion .float23,.reduce-motion .gag23{animation:none}
- </style><link rel="stylesheet" href="breach24.css?v=26"><style>.bonus24.reefOffer{background:linear-gradient(115deg,#05395eee,#150636cc),url(sea.webp) center/cover}</style><script defer src="reef26.js"></script><script src="ocean23.js"></script><style>.menu-list .crew-card.cast24{display:grid;grid-template-columns:clamp(54px,13vw,88px) minmax(0,1fr);gap:12px}.cast24 b{color:#90fff2}.cast24 p{line-height:1.4}.cast24 img{width:100%;height:auto}</style><style>#sceneCut .tent24{animation:snap24 .52s cubic-bezier(.15,.7,.35,1) both;transform-origin:330px 156px}
+ </style><link rel="stylesheet" href="breach24.css?v=27"><style>.bonus24.reefOffer{background:linear-gradient(115deg,#05395eee,#150636cc),url(sea.webp) center/cover}</style><script defer src="reef26.js?v=27"></script><script src="ocean23.js"></script><style>.menu-list .crew-card.cast24{display:grid;grid-template-columns:clamp(54px,13vw,88px) minmax(0,1fr);gap:12px}.cast24 b{color:#90fff2}.cast24 p{line-height:1.4}.cast24 img{width:100%;height:auto}</style><style>#sceneCut .tent24{animation:snap24 .52s cubic-bezier(.15,.7,.35,1) both;transform-origin:330px 156px}
 @keyframes snap24{to{transform:translate(119px,48px) rotate(24deg)}}
 #sceneCut .ink24 circle{animation:spray24 .82s ease-out both}
 #sceneCut .ink24 path{animation:jet24 .46s both}
@@ -821,17 +821,17 @@ if(typeof location!=='undefined'){
 }
 
 function offer24(){
- const p=$('#panel'),action=$('#advance'),label=action.innerText;
- action.insertAdjacentHTML?.('beforebegin','<div class="bonus24 reefOffer"><small>OPTIONAL · 30 SECONDS</small><h3>Reef Rush</h3><p>Pilot the sub through glowing rings and collect pearls.</p><button class="primary" id="play24">▶ Play 3D dive '+(scene+1)+'</button></div>');
+ const action=$('#advance');
+ action.insertAdjacentHTML?.('beforebegin','<div class="bonus24 reefOffer"><small role="status"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path d="M6 11V8a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="3"/><rect x="3" y="10" width="17" height="13" rx="3" fill="currentColor"/><path d="M11.5 14v5" stroke="#180937" stroke-width="3"/></svg> Mini-game unlocked!</small><h3>Reef Rush</h3><p>Pilot the sub through glowing rings and collect pearls.</p><button class="primary" id="play24">▶ Play now</button><span class=round27> Dive '+(scene+1)+' · 30 sec</span></div>');
  if(!$('#play24'))return;
- action.innerText='Skip bonus · '+label;
+ action.innerText='Continue mission →';
  $('#play24').onclick=()=>{
  if(!window.reef26){$('#play24').textContent='Loading… tap again';return}
  silence();stopScore();
  const button=$('#play24');button.disabled=true;
  const done=(points,best)=>{
- button.disabled=false;action.innerText=label;
- button.textContent=points==null?'▶ Play 3D dive '+(scene+1):'Play again · '+points+' pts';
+ button.disabled=false;
+ button.textContent=points==null?'▶ Play now':'Play again · '+points+' pts';
  if(best!=null){let note=$('#best24');if(!note){note=document.createElement('p');note.id='best24';button.after(note)}note.textContent='Best on this device · '+best+' pts'}
  score();action.focus()
  };
