@@ -39,3 +39,8 @@ body.combat24{overflow:hidden}
 #arena24 .radar24 i{position:absolute;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:#ff64aa;box-shadow:0 0 5px #f35}
 @media(max-width:700px),(max-height:510px){#arena24 .radar24{width:70px;height:70px;top:65px}#arena24 .status24{font-size:10px;bottom:6px;padding:4px;width:max-content;max-width:56vw}#arena24 .heads button{padding:7px;min-height:39px}#arena24 .stats{padding:9px 8px}#arena24 .time{padding:6px 10px}}
 @media(max-height:500px){#arena24 .brief{padding:10px 16px}#arena24 .options,#arena24 p{margin:6px auto}#arena24 .options button{padding:5px}#arena24 .shade{padding:5px}#arena24 .ctrl{font-size:12px}}
+#arena24 .heads>*{border:1px solid #6afff7;box-shadow:0 0 15px #0effff5c,inset 0 0 12px #7128ff75;background:#0c0237ed}
+#arena24 .heads .time{border-color:#e1ff55;box-shadow:0 0 16px #ceff424d}
+#arena24 .status24{border:1px solid #f95ec9;box-shadow:0 0 12px #ff26be73;background:#120638e8;color:#fff}
+#arena24 .radar24{box-shadow:0 0 18px #28ffff55,inset 0 0 10px #7832ff;border-color:#48fffe}
+#arena24 .aim24{outline:1px solid #180730;box-shadow:0 0 12px #20faff}
