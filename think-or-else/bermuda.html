@@ -211,7 +211,18 @@ body.reduce-motion *{animation-duration:0.15s!important;animation-delay:0s!impor
 .cert-inner{padding:26px;color:#251439;background:#fffbea;border:6px double #7239a5;border-radius:16px;text-align:center;overflow-wrap:anywhere}.cert-inner h2{color:#5a2694;margin:12px 0}.team img{width:18%;max-width:95px;border-radius:50%;margin:8px 2px}.cert-inner h1{font-style:italic;font-size:clamp(24px,5vw,54px)}#award{margin:15px auto;max-width:900px}.teaser{margin-top:20px;color:#e0fe8d;font-weight:700}.launch-panel button{margin-bottom:6px}
 @media(max-width:850px){.home-card{grid-template-columns:1fr}.home-art{max-height:38vh}.home-controls{padding:15px}.map{scroll-margin-top:10px}.grade-badge{margin:4px}.panel{padding:12px}}
 @media print{body{background:white}body.printing header,body.printing aside,body.printing #root> :not(#award),body.printing #award button,body.printing .menu-shade{display:none!important}body.printing .shell{display:block}#award{break-inside:avoid}.cert-inner{print-color-adjust:exact}}
-.brand-panel{min-width:0}.brand-line{font:italic 700 clamp(11px,1.1vw,16px)/1.4 system-ui;color:#d4fffc;text-align:center;padding:9px 5px;background:#170b2a}header strong{letter-spacing:-.04em;color:#fff;text-shadow:2px 2px #a51e88,-1px -1px #0cdccc}</style><link rel="stylesheet" href="expedition.css"><dialog id="leaveGame" style="width:min(88vw,380px);background:#201537;color:white;border:2px solid #ae79fe;border-radius:18px"><h2>Leave this mission?</h2><p>You'll lose your progress, stickers and suit upgrades for this run.</p><form method="dialog"><button class="primary">Keep playing</button> <a style="color:white" id="exitTarget" href="./#missions">Leave mission</a></form></dialog><header><a id="goHome" style="text-decoration:none" aria-label="Think or Else! home" href="./"><strong>THINK OR ELSE!</strong></a><span>BERMUDA TRIANGLE / LOST AT SEA</span><button id="mute">Sound: on</button><button id="restart">Restart</button></header><div class="shell"><aside class="navrail" aria-label="Game navigation"><button class="active" data-menu="missions"><span class="navicon">⚡</span>Missions</button><button data-menu="crew" aria-expanded="false"><span class="navicon">🐾</span>My crew</button><button data-menu="backpack" aria-expanded="false"><span class="navicon">🎒</span>Backpack <span class="navcount" id="backpackCount">0</span></button><button data-menu="collection" aria-expanded="false"><span class="navicon">🏆</span>Collection <span class="navcount" id="collectionCount">0</span></button><button data-menu="settings" aria-expanded="false"><span class="navicon">⚙</span>Settings</button></aside><main id="root"></main></div><div class="menu-shade" id="menuLayer" hidden><section class="menu-window" role="dialog" aria-modal="true" aria-labelledby="menuTitle"><div class="menu-title"><h2 id="menuTitle"></h2><button id="menuClose" aria-label="Close menu">✕</button></div><div id="menuContent"></div></section></div><link rel="stylesheet" href="tide.css"><script src="oceanradio.js"></script><script>let narration=true,lastLine='',speaker=0,route=0,round=0,poseTimer,walkTimer,taskCount=0;
+.brand-panel{min-width:0}.brand-line{font:italic 700 clamp(11px,1.1vw,16px)/1.4 system-ui;color:#d4fffc;text-align:center;padding:9px 5px;background:#170b2a}header strong{letter-spacing:-.04em;color:#fff;text-shadow:2px 2px #a51e88,-1px -1px #0cdccc}</style><link rel="stylesheet" href="expedition.css"><dialog id="leaveGame" style="width:min(88vw,380px);background:#201537;color:white;border:2px solid #ae79fe;border-radius:18px"><h2>Leave this mission?</h2><p>You'll lose your progress, stickers and suit upgrades for this run.</p><form method="dialog"><button class="primary">Keep playing</button> <a style="color:white" id="exitTarget" href="./#missions">Leave mission</a></form></dialog><header><a id="goHome" style="text-decoration:none" aria-label="Think or Else! home" href="./"><strong>THINK OR ELSE!</strong></a><span>BERMUDA TRIANGLE / LOST AT SEA</span><button id="mute">Sound: on</button><button id="restart">Restart</button></header><div class="shell"><aside class="navrail" aria-label="Game navigation"><button class="active" data-menu="missions"><span class="navicon">⚡</span>Missions</button><button data-menu="crew" aria-expanded="false"><span class="navicon">🐾</span>My crew</button><button data-menu="backpack" aria-expanded="false"><span class="navicon">🎒</span>Backpack <span class="navcount" id="backpackCount">0</span></button><button data-menu="collection" aria-expanded="false"><span class="navicon">🏆</span>Collection <span class="navcount" id="collectionCount">0</span></button><button data-menu="settings" aria-expanded="false"><span class="navicon">⚙</span>Settings</button></aside><main id="root"></main></div><div class="menu-shade" id="menuLayer" hidden><section class="menu-window" role="dialog" aria-modal="true" aria-labelledby="menuTitle"><div class="menu-title"><h2 id="menuTitle"></h2><button id="menuClose" aria-label="Close menu">✕</button></div><div id="menuContent"></div></section></div><link rel="stylesheet" href="tide.css"><style>#map .wreckStar{z-index:12;color:#ffffa0;text-shadow:0 0 3px #130c42,0 0 6px #130c42,0 0 12px #ffe64c;font-size:26px;animation:wreckGlow 2.3s ease-in-out infinite}
+@keyframes wreckGlow{50%{color:white;filter:drop-shadow(0 0 5px #fff284)}}
+@media(prefers-reduced-motion:reduce){#map .wreckStar{animation:none}}
+:is(#explorer,.suitModel)[data-skin~="1"] .suit:before{inset:68% -8% -6%;background:repeating-linear-gradient(70deg,#12dec2 0 8%,#063c73 9% 11%,#54ffe2 12% 21%);clip-path:polygon(32% 0,47% 6%,35% 99%,0 71%,20% 48%,32% 0,68% 0,80% 48%,100% 71%,65% 99%,53% 6%,68% 0)}
+:is(#explorer,.suitModel)[data-skin~="1"] .suit i{background:#00c9b9;box-shadow:.32em -.02em #6dffee,-.32em -.02em #6dffee}
+:is(#explorer,.suitModel)[data-skin~="2"] .suit span:before{width:1.2em;height:.7em;top:-.58em;background:linear-gradient(#ffce82,#ff4679);clip-path:polygon(10% 100%,9% 68%,0 46%,7% 35%,19% 53%,20% 18%,30% 17%,32% 71%,44% 62%,44% 0,56% 0,56% 36%,66% 23%,73% 33%,56% 57%,57% 80%,74% 65%,75% 13%,85% 13%,85% 52%,96% 35%,100% 49%,87% 75%,86% 100%)}
+:is(#explorer,.suitModel)[data-skin~="2"] .suit i{background:#ff5972}
+:is(#explorer,.suitModel)[data-skin~="3"] .suit span{border-color:#66efff;box-shadow:0 0 .25em #27b3ff}
+:is(#explorer,.suitModel)[data-skin~="3"] .suit span:after{content:"";inset:30% -5% 26%;border:.065em solid #0a3258;border-radius:35%;background:linear-gradient(125deg,#05c5ff55 25%,#d5ffff9e 26% 32%,#50cbff38 33% 74%,#e3ffff99 75% 80%,#0099ff66 81%)}
+:is(#explorer,.suitModel)[data-skin~="3"] .suit i{background:#299af6}
+:is(#explorer,.suitModel)[data-skin~="4"] .suit:after{inset:auto;left:92%;top:6%;width:.38em;height:.38em;border:.04em solid #88fcff;box-shadow:0 0 .13em #9efaff,-.21em -.49em 0 -.06em #bcffff,0 .55em 0 -.08em #7cecff,-2.18em .55em 0 -.03em #81f9ff,-2.1em .06em 0 -.1em white;background:radial-gradient(circle at 35% 27%,white 9%,#65dfff66 25%,transparent 60%)}
+</style><script src="oceanradio.js"></script><script>let narration=true,lastLine='',speaker=0,route=0,round=0,poseTimer,walkTimer,taskCount=0;
 const canSpeak=typeof Audio!=='undefined';
 let voiceId=0,playingClip=null;
 function engineVolume(v){const movie=$('#launchVideo');if(movie)movie.volume=v}
@@ -281,7 +292,7 @@ function explore(){
  const b=document.createElement('button');b.className='choicePoint';b.style.left=x+'%';b.style.top=y+'%';b.textContent=name;map.append(b);
  b.onclick=()=>{route=i;goTo(x,y+14);map.querySelectorAll('.choicePoint').forEach(n=>n.remove());hot.hidden=false;
  panel.innerHTML='<small>ROUTE SELECTED</small><h2>'+name+'</h2><p>'+line+'</p><button class="primary" id="investigate">'+d.hot+'</button>';
- $('#investigate').onclick=()=>hot.click();coach(d.who,line,'discover');tone(770)};
+ $('#investigate').onclick=()=>hot.click();coach(d.who,line,'discover');if(scene===0&&i===1){bubbles();const listen=document.createElement('button');listen.textContent='Listen again';listen.onclick=bubbles;panel.appendChild(listen)}else tone(770)};
  });
  coach(scene===2?1:d.who,briefings[scene],scene===2?'panic':'');
  hot.onclick=()=>{goTo(...d.xy);hot.hidden=true;phase='quiz';question()};
@@ -497,6 +508,18 @@ function profile(){
  return '<label class="callsign">Crew nickname <small>optional</small><input id="nick" placeholder="Rookie" maxlength="18" autocomplete="off" spellcheck="false"></label><div class="avatars" role="group" aria-label="Choose your avatar">'+badges.map((x,i)=>'<button type="button" aria-label="'+wildlife[i]+'" aria-pressed="'+(i===avatar)+'" data-face="'+i+'">'+x+'<small>'+wildlife[i]+'</small></button>').join('')+'</div>';
 }
 function enter(){pilot=($('#nick').value||'').trim().slice(0,18)||'Rookie'}
+function bubbles(){
+ if(muted)return;
+ try{
+ const c=ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
+ if(c.state==='suspended')c.resume();
+ [0,.08,.23,.32,.57,.63,.71,1,1.16,1.24,1.54,1.75,1.86,2.14,2.25,2.36].forEach((at,j)=>{
+ const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at,f=[360,590,410,740,285,620,480][j%7],len=.09+(.07*(j%3));
+ o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.15,t+len*.68);
+ g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.115,t+.011);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+len);
+ });
+ }catch{tone(510)}
+}
 function soundFx(id){
  if(muted)return;
  const patterns=[[420,610,860,1090],[170,225,280,360],[740,990,1480],[246,370,493],[330,494,659],[105,81,67,53],[840,630,1050],[310,505,360,660,410,736],[820,1210,960,1450],[73,92,110,146],[660,330,660,990],[392,494,587,784]];
@@ -536,8 +559,8 @@ function wearStyle(i){
  tone(790,.12)
 }
 function addSecret(){
- const pos=[[21,25],[81,22],[26,72],[83,41]][scene],map=$('#map');if(finds.includes(scene))return;
- const star=document.createElement('button');star.className='secret';star.style.left=pos[0]+'%';star.style.top=pos[1]+'%';star.setAttribute('aria-label','Collect secret sticker');star.textContent='✦';
+ const pos=[[21,25],[81,22],[68,23],[83,41]][scene],map=$('#map');if(finds.includes(scene))return;
+ const star=document.createElement('button');star.className='secret';if(scene===2)star.classList.add('wreckStar');star.style.left=pos[0]+'%';star.style.top=pos[1]+'%';star.setAttribute('aria-label','Collect secret sticker');star.textContent='✦';
  star.onclick=()=>{if(finds.includes(scene))return;finds.push(scene);skin.add(scene+1);star.remove();$('#explorer').dataset.skin=skinTokens();refreshNav();soundFx(2);const pop=document.createElement('div');pop.className='discovery';pop.innerHTML='<img alt="" src="'+(scene===3?fxAssets.alien:faces[scene])+'"><div>Sticker found!<br>'+extras[scene+1]+' equipped</div>';map.appendChild(pop);later(()=>pop.remove(),2000);$('#starcount').textContent='✦ '+finds.length+'/4'};
  map.appendChild(star)
 }
