@@ -67,7 +67,7 @@ body:has(#map) .navrail button{padding:7px 10px;min-height:38px;font-size:13px;g
 #root .layout:has(#hint) #map #sceneCut,#root .layout:has(#assist) #map #sceneCut{inset:6% 0 auto;height:36%}
 #root #panel .fraction-figure{margin:8px auto}
 #root #panel .fraction-figure svg{max-height:115px}
-#root #panel .fraction-circle{max-height:102px;width:auto}
+#root #panel .fraction-circle{width:96px;height:96px}
 #root #panel .fraction-bar{max-height:48px}
 #root .layout:has(:is(#controls,#helmRead)) #panel{width:32%;right:1.5%;left:auto;transform:none;bottom:50%;transform:translateY(50%);max-height:78%}
 #root .layout:has(:is(#controls,#helmRead)) #map{width:64%;height:auto;aspect-ratio:16/9;top:50%;bottom:auto;transform:translateY(-50%);border-radius:0 18px 18px 0;background-size:100% 100%}
@@ -102,7 +102,7 @@ body:has(#map) .navrail .navicon{font-size:14px}
 #root #panel .answers{gap:7px;margin:8px 0}
 #root #panel .answers button{min-height:45px;padding:7px 3px;font-size:17px}
 #root #panel .answers.visual-answers button{flex-basis:44%}
-#root #panel .answers.visual-answers .fraction-circle{width:56px}
+#root #panel .answers.visual-answers .fraction-circle{width:56px;height:56px}
 #root #panel .answers.visual-answers .fraction-bar.vertical{height:48px}
 #root #panel:has(.bonus24)>p:last-of-type{display:none}
 #root #panel .bonus24{padding:10px}
