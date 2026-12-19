@@ -172,3 +172,15 @@ body:has(#map) .navrail button{min-width:clamp(30px,10vw,44px)}
 #root .layout:has(.choicePoint) #panel{pointer-events:none}
 #root .layout:has(#hint) #map #sceneCut,#root .layout:has(#assist) #map #sceneCut{height:37%;top:6%}
 }
+
+@media screen{
+#root .layout:has(:is(#hint,#assist)) #map #explorer{display:block;visibility:visible;top:var(--stepY,26%)!important;left:var(--stepX,14%)!important;z-index:9;font-size:clamp(17px,min(3vw,3.5vh),32px)}
+#root #map #reaction{position:absolute;inset:56px var(--edge,6%) auto auto;width:var(--cheer,128px);height:calc(var(--cheer,128px)*1.19);visibility:visible;pointer-events:none}
+#root #map #reaction img{width:100%;height:auto;max-height:86%;bottom:0;left:0;object-fit:contain}
+#root #map #reaction strong{font-size:clamp(14px,calc(var(--cheer,128px)*.2),32px);left:4%}
+#root #map #reaction.win img{border-width:2px}
+#root .notes canvas{touch-action:none}
+#root .notes button[aria-pressed=true]{background:#74fff2;color:#170e31}
+#root #panel .notes .close28{position:relative;z-index:3;cursor:pointer}
+@media(max-height:480px) and (orientation:landscape){#root #map #reaction{left:4%;right:auto;top:56px;width:74px;height:86px}}
+}
