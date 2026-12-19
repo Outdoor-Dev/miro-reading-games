@@ -1,3 +1,4 @@
+// Think or Else mission rules: Grades 2–5. Three rotating 20-question sets per grade. Match ?grade= and &set= to teacher keys. Give every mission its own gameplay and keep the printable attempt record.
 const $=x=>document.querySelector(x), all=x=>[...document.querySelectorAll(x)];
 function menu(open){$('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
@@ -23,15 +24,15 @@ $('#toMath').onclick=()=>{skill.selectedIndex=0;tabs[1].click()};
 grade.onchange=()=>{if(grade.value){level.value=grade.value;teacher()}filter()};skill.onchange=filter;filter();
 function teacher(){
  $('#message').textContent='';$('#manual').hidden=true;
- const game=$('#game').value;$('#setLabel').hidden=game!=='bermuda';$('#setLabel').style.display=game==='bermuda'?'block':'none';
+ const game=$('#game').value;$('#setLabel').hidden=false;$('#setLabel').style.display='block';
  $('#goal').textContent=game==='bermuda'?['Read hundreds, tens and ones and compare whole numbers.','Round to tens and hundreds, then use place value to compare depths.','Read and compare tenths and hundredths.','Compare thousandths, round decimals and calculate changes in fuel.'][level.value-2]+' Use money to buy supplies.':['Split circles and rectangles into equal parts. Recognize halves, thirds and fourths.','Read fraction models, follow number lines and compare fractions.','Regroup mixed numbers, compare fractions and solve multi-step problems.','Add and subtract fractions with unlike denominators, multiply and divide fractions, and solve fuel problems.'][level.value-2];
- $('#manual').value=new URL(game+'.html?grade='+level.value+(game==='bermuda'?'&set='+$('#teacherSet').value:''),location.href).href;
+ $('#manual').value=new URL(game+'.html?grade='+level.value+'&set='+$('#teacherSet').value,location.href).href;
  $('#guide').href=$('#manual').value+'&guide=yes'
 }
 all('article.live').forEach(card=>card.querySelector('.cover').onclick=()=>card.querySelector('a').click());
 $('#teacherSet').onchange=teacher;$('#game').onchange=teacher;level.onchange=teacher;teacher();
 $('#copy').onclick=async()=>{
  const field=$('#manual');
- try{await navigator.clipboard.writeText(field.value);$('#message').textContent='Grade '+level.value+' game link copied.'}
+ try{await navigator.clipboard.writeText(field.value);$('#message').textContent='Grade '+level.value+' · Set '+'ABC'[+$('#teacherSet').value-1]+' game link copied.'}
  catch{field.hidden=false;field.select();$('#message').textContent='Select and copy the game link above.'}
 }

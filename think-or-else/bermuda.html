@@ -211,7 +211,7 @@ body.reduce-motion *{animation-duration:0.15s!important;animation-delay:0s!impor
 .cert-inner{padding:26px;color:#251439;background:#fffbea;border:6px double #7239a5;border-radius:16px;text-align:center;overflow-wrap:anywhere}.cert-inner h2{color:#5a2694;margin:12px 0}.team img{width:18%;max-width:95px;border-radius:50%;margin:8px 2px}.cert-inner h1{font-style:italic;font-size:clamp(24px,5vw,54px)}#award{margin:15px auto;max-width:900px}.teaser{margin-top:20px;color:#e0fe8d;font-weight:700}.launch-panel button{margin-bottom:6px}
 @media(max-width:850px){.home-card{grid-template-columns:1fr}.home-art{max-height:38vh}.home-controls{padding:15px}.map{scroll-margin-top:10px}.grade-badge{margin:4px}.panel{padding:12px}}
 @media print{body{background:white}body.printing header,body.printing aside,body.printing #root> :not(#award),body.printing #award button,body.printing .menu-shade{display:none!important}body.printing .shell{display:block}#award{break-inside:avoid}.cert-inner{print-color-adjust:exact}}
-.brand-panel{min-width:0}.brand-line{font:italic 700 clamp(11px,1.1vw,16px)/1.4 system-ui;color:#d4fffc;text-align:center;padding:9px 5px;background:#170b2a}header strong{letter-spacing:-.04em;color:#fff;text-shadow:2px 2px #a51e88,-1px -1px #0cdccc}</style><link rel="stylesheet" href="expedition.css"><dialog id="leaveGame" style="width:min(88vw,380px);background:#201537;color:white;border:2px solid #ae79fe;border-radius:18px"><h2>Leave this mission?</h2><p>You'll lose your progress, stickers and suit upgrades for this run.</p><form method="dialog"><button class="primary">Keep playing</button> <a style="color:white" id="exitTarget" href="./#missions">Leave mission</a></form></dialog><header><a id="goHome" style="text-decoration:none" aria-label="Think or Else! home" href="./"><strong>THINK OR ELSE!</strong></a><span>BERMUDA TRIANGLE / LOST AT SEA</span><button id="mute">Sound: on</button><button id="restart">Restart</button></header><div class="shell"><aside class="navrail" aria-label="Game navigation"><button class="active" data-menu="missions"><span class="navicon">⚡</span>Missions</button><button data-menu="crew" aria-expanded="false"><span class="navicon">🐾</span>My crew</button><button data-menu="backpack" aria-expanded="false"><span class="navicon">🎒</span>Backpack <span class="navcount" id="backpackCount">0</span></button><button data-menu="collection" aria-expanded="false"><span class="navicon">🏆</span>Collection <span class="navcount" id="collectionCount">0</span></button><button data-menu="settings" aria-expanded="false"><span class="navicon">⚙</span>Settings</button></aside><main id="root"></main></div><div class="menu-shade" id="menuLayer" hidden><section class="menu-window" role="dialog" aria-modal="true" aria-labelledby="menuTitle"><div class="menu-title"><h2 id="menuTitle"></h2><button id="menuClose" aria-label="Close menu">✕</button></div><div id="menuContent"></div></section></div><link rel="stylesheet" href="tide.css"><style>#map .wreckStar{z-index:12;color:#ffffa0;text-shadow:0 0 3px #130c42,0 0 6px #130c42,0 0 12px #ffe64c;font-size:26px;animation:wreckGlow 2.3s ease-in-out infinite}
+.brand-panel{min-width:0}.brand-line{font:italic 700 clamp(11px,1.1vw,16px)/1.4 system-ui;color:#d4fffc;text-align:center;padding:9px 5px;background:#170b2a}header strong{letter-spacing:-.04em;color:#fff;text-shadow:2px 2px #a51e88,-1px -1px #0cdccc}</style><link rel="stylesheet" href="expedition.css"><dialog id="leaveGame" style="width:min(88vw,380px);background:#201537;color:white;border:2px solid #ae79fe;border-radius:18px"><h2>Leave this mission?</h2><p>You'll lose your progress, stickers and suit upgrades for this run.</p><form method="dialog"><button class="primary">Keep playing</button> <a style="color:white" id="exitTarget" href="./#missions">Leave mission</a></form></dialog><header><a id="goHome" style="text-decoration:none" aria-label="Think or Else! home" href="./"><strong>THINK OR ELSE!</strong></a><span>BERMUDA TRIANGLE / LOST AT SEA</span><button id="mute">Sound: on</button><button id="restart">Restart</button></header><div class="shell"><aside class="navrail" aria-label="Game navigation"><button class="active" data-menu="missions"><span class="navicon">⚡</span>Missions</button><button data-menu="crew" aria-expanded="false"><span class="navicon">🐾</span>Choose your guide</button><button data-menu="backpack" aria-expanded="false"><span class="navicon">🎒</span>Backpack <span class="navcount" id="backpackCount">0</span></button><button data-menu="collection" aria-expanded="false"><span class="navicon">🏆</span>Collection <span class="navcount" id="collectionCount">0</span></button><button data-menu="settings" aria-expanded="false"><span class="navicon">⚙</span>Settings</button></aside><main id="root"></main></div><div class="menu-shade" id="menuLayer" hidden><section class="menu-window" role="dialog" aria-modal="true" aria-labelledby="menuTitle"><div class="menu-title"><h2 id="menuTitle"></h2><button id="menuClose" aria-label="Close menu">✕</button></div><div id="menuContent"></div></section></div><link rel="stylesheet" href="tide.css"><style>#map .wreckStar{z-index:12;color:#ffffa0;text-shadow:0 0 3px #130c42,0 0 6px #130c42,0 0 12px #ffe64c;font-size:26px;animation:wreckGlow 2.3s ease-in-out infinite}
 @keyframes wreckGlow{50%{color:white;filter:drop-shadow(0 0 5px #fff284)}}
 @media(prefers-reduced-motion:reduce){#map .wreckStar{animation:none}}
 :is(#explorer,.suitModel)[data-skin~="1"] .suit:before{inset:68% -8% -6%;background:repeating-linear-gradient(70deg,#12dec2 0 8%,#063c73 9% 11%,#54ffe2 12% 21%);clip-path:polygon(32% 0,47% 6%,35% 99%,0 71%,20% 48%,32% 0,68% 0,80% 48%,100% 71%,65% 99%,53% 6%,68% 0)}
@@ -243,7 +243,82 @@ body.reduce-motion *{animation-duration:0.15s!important;animation-delay:0s!impor
 .till22 div button:disabled{opacity:.4}
 #trip{font-size:15px;padding:9px}
 #trip:disabled{display:none}
-</style><script src="oceanradio.js"></script><script src="crew22.js"></script><script>let narration=true,lastLine='',speaker=0,route=0,round=0,poseTimer,walkTimer,taskCount=0;
+</style><script src="oceanradio.js"></script><script src="crew22.js"></script><style>.crew23{display:flex;gap:6px}
+.home-controls .crew23 button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;padding:5px;background:#1a1230;border:2px solid #665283;color:white}
+.crew23 img{width:clamp(24px,3vw,36px);aspect-ratio:1;object-fit:cover;border-radius:50%}
+.home-controls .crew23 button[aria-pressed=true]{background:#243949;border-color:#6effdd;color:#8affef}
+#quote23{display:block;color:#b0fff5;font-size:14px;line-height:1.35;min-height:2.7em;margin-top:6px}
+#notice23{color:#edff99;font-size:14px;font-weight:bold}
+.home-controls{gap:10px}.home-controls select{padding:10px}
+#review23 article{background:#18142e;border:1px solid #7955a4;border-radius:14px;margin:12px 0;padding:14px;break-inside:avoid}
+#review23 article small,#review23 article strong{color:#86fff4}
+#review23 article p{margin:7px 0}
+#review23 .mini23{width:min(100%,420px);margin:8px 0}
+#review23 .mini23 *{print-color-adjust:exact}
+#review23 .fraction-model{background:#271b41;padding:9px;border-radius:6px}
+@media(max-width:520px){.home-controls .crew23 button{flex-direction:column}.crew23 img{width:34px}}
+@media print{
+ body.print23 :is(header,aside,nav,#menuLayer,#review23 button),body.print23 #root>:not(#review23){display:none!important}
+ body.print23 :is(.shell,main,#root,#review23){display:block!important;width:100%!important;max-width:none!important;overflow:visible!important;height:auto!important;margin:0!important;padding:0!important}
+ body.print23 #review23,body.print23 #review23 article{background:white!important;border-color:#999!important}
+ body.print23 #review23 :is(h2,h3,p,small,b,strong,.stack-frac,.frac-top,.frac-bottom){color:#171025!important;text-shadow:none!important}
+ body.print23 #review23 h3{font-size:15px;margin:4px 0}
+ body.print23 #review23 article{font-size:13px;padding:9px}
+}
+#trip:disabled{display:none}
+ .float23{animation:wave23 1.7s ease-in-out infinite}.mending .gag23{animation:away23 .8s both}
+ @keyframes wave23{50%{transform:translateY(11px) rotate(7deg)}}@keyframes away23{to{transform:translateY(-105%);opacity:0}}
+ @media(prefers-reduced-motion:reduce){.float23,.mending .gag23{animation:none}}
+ .reduce-motion .float23,.reduce-motion .gag23{animation:none}
+ </style><script src="ocean23.js"></script><script>const voices23=[["Cat here. I go first. You get the glory.", "Nice! I knew you had it.", "That was slick.", "Right on target!", "One more like that and I’m putting you in charge."], ["Raccoon reporting. I fixed the scanner. Mostly.", "Confirmed. My scanner agrees.", "All systems go!", "That worked! Who needs a manual?", "Even my backup calculator is impressed."], ["Squirrel here. I packed snacks. And emergency snacks.", "Yes! Snack break?", "Boom! That’s how we do it.", "That was faster than me. Almost.", "You earned a cookie. I ate it for safekeeping."]],banter23=[["Three dots on sonar. Those are the missing boats! They’re moving backwards in time. Let’s chase them!", "Clear of the reef! Wait. Why does that octopus have our lunch bag?", "Got the cable! I let the octopus win the sandwich.", "All three boats are hooked up. Hang on tight!"], ["See those three dots on sonar? They’re the missing boats. Time is running backwards around them!", "We made it through the reef. My scanner just picked up a sandwich with eight arms.", "Cable secured. The octopus kept the sandwich.", "Three boats connected. Starting the engines!"], ["Three dots on sonar! Those are the missing boats. They’re going backwards in time! Can we go back to lunch?", "We made it! Has anyone seen my sandwich?", "Got the cable! Hey! That octopus ate my sandwich!", "All three boats are hooked up. Next stop, the sandwich shop!"]];
+let log23=[],active23=null;
+function ready23(){
+ const name=($('#nick').value||'').trim(),ok=!!(name&&grade);
+ $('#play').disabled=$('#skip').disabled=!ok;
+ $('#notice23').textContent=ok?'Ready, '+name+'!':name?'Choose a grade to launch.':grade?'Enter a nickname to launch.':'Enter a nickname and choose a grade.';
+ return ok
+}
+function choose23(i,preview=true){
+ guide=i;
+ for(let j=0;j<3;j++)$('#pick23'+j)?.setAttribute('aria-pressed',String(i===j));
+ const quote=$('#quote23');if(quote)quote.textContent=names[i]+' · '+voices23[i][0];
+ if(preview){
+ if(phase==='home')say(voices23[i][0],i);
+ else if(['explore','reward','quiz','field','repair','helm'].includes(phase)&&$('#dialog')){
+ const keep=lastLine,w=speaker;
+ coach(i,voices23[i][0],'discover');
+ if(keep){lastLine=keep;speaker=w}
+ }
+ }
+}
+function prep23(){
+ for(let i=0;i<3;i++)$('#pick23'+i).onclick=()=>choose23(i);
+ choose23(guide,false);ready23()
+}
+function track23(prompt,correct,model,part){
+ active23={prompt,correct,model,part,stage:data[scene].title,tries:[],hints:0};
+ log23.push(active23)
+}
+function mark23(value){if(active23)active23.tries.push(value)}
+function show23(v){
+ if(typeof v==='string'||typeof v==='number')return mathText(v);
+ return mathText(optionLabel(v))+(v.visual?'<div class="mini23">'+fractionVisual(v.visual)+'</div>':'')
+}
+function review23(){
+ const el=$('#review23'),rows=log23.filter(r=>r.tries.length),missed=rows.filter(r=>r.tries.length>1),guided=rows.filter(r=>r.hints>0);
+ if(!el)return;
+ if(!el.hidden){el.hidden=true;return}
+ $('#award').hidden=true;el.hidden=false;
+ const row=r=>'<article><small>'+r.stage+' · '+r.part+'</small><h3>'+mathText(r.prompt)+'</h3>'+(r.model?'<div class="mini23">'+fractionVisual(r.model)+'</div>':'')+'<p><b>First answer</b> '+show23(r.tries[0])+'</p>'+(r.tries.length>2?'<p>Other attempts · '+r.tries.slice(1,-1).map(show23).join(' → ')+'</p>':'')+'<p><b>Correct answer</b> '+show23(r.correct)+'</p><strong>'+ (r.tries.length===2?'1 retry':(r.tries.length-1)+' retries')+' · '+r.hints+' of 3 hints viewed</strong></article>';
+ el.innerHTML='<h2>Mission record · '+esc(pilot)+'</h2><p>'+esc(document.title)+' · Grade '+grade+' · Set '+'ABC'[edition]+'</p><p><b>'+(rows.length-missed.length)+' of '+rows.length+' correct on the first try</b> · '+guided.length+' with hints viewed</p><p>Includes math questions and meter checks. Hints may appear automatically after a miss. Movement and code entry are excluded.</p><button class="primary" onclick="print23()">Print or save PDF</button> <button onclick="review23()">Close record</button><h2>Try these again · '+missed.length+'</h2>'+(missed.map(row).join('')||'<p>All correct on the first try!</p>')+'<h2>First try</h2>'+rows.filter(r=>r.tries.length===1).map(row).join('');
+ el.scrollIntoView({block:'start'})
+}
+function print23(){
+ document.body.classList.remove('printing');document.body.classList.add('print23');
+ window.print()
+}
+window.addEventListener?.('afterprint',()=>document.body.classList.remove('print23'));
+let narration=true,lastLine='',speaker=0,route=0,round=0,poseTimer,walkTimer,taskCount=0;
 const canSpeak=typeof Audio!=='undefined';
 let voiceId=0,playingClip=null;
 function engineVolume(v){const movie=$('#launchVideo');if(movie)movie.volume=v}
@@ -282,7 +357,7 @@ function say(line,w=1,force=false,preview=false){
  player.play().catch(()=>{if(id===voiceId)player.onerror?.()});
 }
 function voiceLabel(){return canSpeak?'Voice '+(narration?'on':'off'):'Text only'}
-function coach(w,line,mood=''){
+function coach(w,line,mood=''){w=guide;
  
  const panel=$('#dialog'); if(!panel)return;
  const src=mood==='panic'?'crew'+(w===2?5:4)+'.webp':mood==='discover'?'crew'+w+'.webp':mood?faces[w+(mood==='win'?0:3)]:portraits[w];
@@ -323,7 +398,7 @@ function toolText(){const e=$('#slider');return e?e.getAttribute('aria-label'):'
 function bindHints(id,h){
  const button=$(id),box=$('#lesson');let i=-1;
  function show(n){
- i=n;const line=h[i];
+ i=n;if(active23)active23.hints=Math.max(active23.hints,n+1);const line=h[i];
  box.hidden=false;box.innerHTML='<small>'+['1 / 3 · Remember','2 / 3 · Different example','3 / 3 · Your turn'][i]+'</small><div>'+mathText(line)+'</div>'+(i===1?workedModel(h):'');
  button.textContent=['Show an example','Help me try it','Review hints'][i];
  coach(guide,line,'think');box.scrollIntoView({block:'nearest'})
@@ -462,54 +537,24 @@ function shop22(a){
  prices.forEach((v,i)=>$('#coin'+i).onclick=()=>{stack.push(v);tally();tone(560+v*3,.09)});
  $('#undo22').onclick=()=>{stack.pop();tally()};$('#clear22').onclick=()=>{stack=[];tally()};tally();
  $('#pay22').onclick=()=>{
- if(total!==cost){errors++;help();playGag();$('#feedback').textContent=total>cost?'Too much. Try Undo.':'A little more money is needed.';return}
- mend();restoreLink();victorySound();coach(1,'Nice work!','win');$('#lesson').hidden=true;$('#hint').disabled=true;
+ mark23(fmt(total));if(total!==cost){errors++;help();playGag();$('#feedback').textContent=total>cost?'Too much. Try Undo.':'A little more money is needed.';return}
+ mend();restoreLink();victorySound();coach(guide,voices23[guide][1+(q+scene)%4],'win');$('#lesson').hidden=true;$('#hint').disabled=true;
  ['pay22','undo22','clear22',...prices.map((v,i)=>'coin'+i)].forEach(id=>$('#'+id).disabled=true);
  $('#feedback').innerHTML='<button id="next" class="primary">Dive with supplies ▶</button>';$('#next').onclick=()=>{q++;$('#links').style.display='none';fieldTask();$('#map').scrollIntoView({block:'nearest'})}
  }
 }
 
 function playGag(){
- const slot=$('#sceneCut');if(!slot||broken)return;
- resetCut();broken=true;
- const variant=mishapIndex++%3,part=['arm','antenna','boot'][variant];
- const still=reduceMotion||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
- const dx=[0,-42,1][variant],dy=[0,-127,100][variant];
- const drops=Array.from({length:19},(_,i)=>{
-  const r=62+i*59%170,a=(i/18-.6)*1.7;
-  return '<circle cx="264" cy="179" r="'+(3+i%6)+'" style="--dx:'+Math.round(r*Math.cos(a))+'px;--dy:'+Math.round(r*Math.sin(a))+'px;--lag:'+((i%5)*52)+'ms"/>'
- }).join('');
- slot.hidden=false;
- slot.setAttribute('aria-label','The sea monster lost a '+part+'. Solve the problem to put it back.');
- slot.innerHTML=`<div class="alienTake part${variant}${still?' still':''}" aria-hidden="true">
- <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" fill="${["#98ed40","#4ceaea","#ffc453"][variant]}" stroke="#170b31" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
- <ellipse cx="210" cy="302" rx="124" ry="15" fill="#12092599" stroke="none"/>
- <path class="tug" d="${["M650 -10L649 100 324 199 315 154Z","M540 0L650 54 218 62 234 17Z","M650 224L650 342 247 301 252 263Z"][variant]}" fill="#7afffaaa" stroke="#cfffff"/>
- <g class="recoilBody">
- <path d="M167 217L153 275Q107 282 132 300H191L204 246 217 272H258L240 210" fill="#7261df"/><g class="boot"><path d="M212 267H259L266 273Q301 276 289 300H224Z" fill="#eb4aad"/><path d="M224 294H288" stroke="#fff676"/></g>
- <path d="M160 164Q102 156 91 209L77 214Q60 228 88 233Q88 254 105 240Q128 244 119 216L168 200Z"/>
- <path d="M162 143L242 143Q280 174 252 243Q199 263 149 238Q131 179 162 143Z" fill="#9781ff"/>
- <path d="M146 215Q201 235 258 213L254 239Q215 261 149 239Z" fill="#362778"/>
- <path d="M179 173L213 168 208 182 224 182 189 211 193 191 176 192Z" fill="#ffef5a" stroke-width="4"/>
- <g class="alienHead">
- <path d="M174 65L147 25" fill="none"/><circle cx="147" cy="25" r="10"/><g class="antenna"><path d="M221 65L245 25" fill="none"/><circle cx="245" cy="25" r="13" fill="#fff24f"/></g>
- <path d="M113 83Q124 38 196 42Q281 38 284 100Q280 147 216 166Q195 176 171 161Q97 133 113 83Z"/>
- <path d="M127 82Q145 66 180 116Q141 139 127 82ZM262 78Q231 75 215 115Q258 140 262 78Z" fill="#170b31"/>
- <circle cx="146" cy="94" r="7" fill="white" stroke="none"/><circle cx="240" cy="94" r="7" fill="white" stroke="none"/>
- <ellipse class="yelp" cx="198" cy="139" rx="12" ry="10" fill="#422350"/>
- <path d="M186 138Q198 146 211 138" fill="none" stroke-width="4"/>
- </g></g>
- <g transform="translate(${dx} ${dy})"><g class="squirt" fill="#bbff25" stroke-width="3"><path d="M253 168Q324 112 400 166Q332 144 258 189Q318 156 352 204Q302 186 254 197Z"/></g>
- <g class="spray" fill="#acff17" stroke-width="2">${drops}</g></g>
- <g class="looseArm">
- <path d="M250 159Q281 145 311 175L296 207Q278 192 249 195Q237 180 250 159Z" fill="#8c70fa"/>
- <path d="M292 164L316 170 309 208 286 203Z" fill="#65edff"/>
- <path d="M311 174L334 153Q346 147 345 160L338 171 368 161Q386 163 370 177L356 182 378 185Q393 202 365 201L352 199 364 208Q370 226 348 217L310 203Z"/>
- </g>
- <g class="impact" transform="translate(${257+dx} ${177+dy})" fill="#fff69e" stroke="none"><path d="M-43 -50L0 -14 28 -60 18 -7 69 1 20 16 41 52 0 23 -31 62 -20 12 -72 -1 -20 -8Z"/></g>
- <g class="rescueStar" transform="translate(415 118)"><path fill="#edff5c" d="M0 -53L14 -19 52 -15 23 9 31 49 0 29 -32 49 -24 9 -52 -15 -14 -19Z"/></g></svg></div>`;
- if(!still){tone(400,.1,.05);tone(940-variant*150,.1,.29);tone(220,.1,.55)}
- if(window.innerWidth<801)$('#map').scrollIntoView({block:'nearest'})
+ const slot=$('#sceneCut');if(!slot||broken)return;resetCut();broken=true;
+ const n=mishapIndex++%3;
+ const text=['A squid inked the sonar!','A crab stole the compass!','Pufferfish in the way!'][n];
+ const art=[
+ '<path d="M-54 17Q-65-60 0-86Q65-60 54 17L86 34Q70 52 41 29L40 69L13 40L0 78L-20 38L-54 67L-43 27L-81 41Z" fill="#e365fb"/><path d="M-12 26q12 18 24 0" fill="#301136"/>',
+ '<path d="M-40 18L-94-15M40 18L94-15M-43 7l-43 39M43 7l43 39M-34 21l-25 42M34 21l25 42" stroke="#ff815d" stroke-width="14"/><path d="M-78-13Q-148-11-119-79L-97-48L-75-78Q-47-42-78-13M78-13Q148-11 119-79L97-48L75-78Q47-42 78-13" fill="#ff5d5d"/><ellipse rx="64" ry="43" fill="#ff8159"/><circle cx="80" cy="-52" r="31" fill="#6efef5"/><path d="M95-73L84-46L64-32L73-58Z" fill="#ff3a6b"/>',
+ '<path d="M-82-30L-130-62L-125 6L-76 9L-91 47L-56 37L-59 77L-25 63L-10 98L13 66L50 87L45 55L86 60L68 24L109 10L77-8L104-48L68-42L65-82L39-61L14-100L-3-66L-42-93L-43-56L-92-73Z" fill="#ff9c31"/><circle r="70" fill="#ffe16c"/><ellipse cy="32" rx="19" ry="12" fill="#ff657e"/>'][n];
+ slot.hidden=false;slot.setAttribute('aria-label',text+' Solve the question to clear the screen.');
+ slot.innerHTML='<svg class="gag23" viewBox="0 0 640 360" width="100%" height="100%"><g transform="translate(320 152)"><g class="float23" stroke="#170b37" stroke-width="7" stroke-linejoin="round">'+Array.from({length:9},(_,i)=>'<circle cx="'+(Math.cos(i*2)*146)+'" cy="'+(Math.sin(i*2)*77)+'" r="'+(n?5+i:21+i*2)+'" fill="'+(n?'#8efaff77':'#220948da')+'" stroke="none"/>').join('')+art+[-22,22].map(x=>'<circle cx="'+x+'" cy="-7" r="22" fill="white"/><circle cx="'+(x+6)+'" cy="-6" r="11" fill="#140c2b" stroke="none"/>').join('')+'</g></g><text x="320" y="299" fill="#fff5a7" stroke="#1b0e32" stroke-width="8" paint-order="stroke" font-weight="900" font-size="26" text-anchor="middle">'+text+'</text></svg>';
+ if(!reduceMotion)bubbles()
 }
 const targetDepth=[[42,65,83,97],[50,60,80,90],[35,62,78,94],[25,55,75,85]];
 function lessonForQuiz(){return helps[bank[grade][scene][q][3]]}
@@ -518,7 +563,7 @@ function fieldTask(){
  phase='field';const line=field[grade-2][scene],unit=n=>grade<4?String(n):(n/100).toFixed(2);
  $('#links').innerHTML='';
  const p=$('#panel'),world=$('#worldFX');
- world.classList.add('diving');
+ track23(line,unit(targetDepth[grade-2][scene]),null,'Depth lock');world.classList.add('diving');
  p.innerHTML='<small>DIVE CONTROL</small><h2>'+line+'</h2><p>Move the sub up or down, then lock your depth.</p><div class="deck"><button id="rise" aria-label="Rise one step">−</button><output id="depth"></output><button id="sink" aria-label="Dive one step">+</button></div><input type="range" min="0" max="100" value="0" aria-label="Submarine depth" id="level"><button class="primary" id="checkLevel">Lock depth</button><p id="result" role="status"></p><button id="assist">Hint 1 of 3</button><div id="lesson" hidden></div>';
  scratchTools(p);const bar=$('#level'),help=bindHints('#assist',helps[['build','round','decimal','half'][grade-2]]);
  const change=()=>{let v=Number(bar.value);$('#depth').textContent=unit(v);world.style.setProperty('--y',(15+v*.67)+'%');$('#readingSea').textContent=unit(v)};
@@ -526,7 +571,7 @@ function fieldTask(){
  $('#rise').onclick=()=>{bar.value=String(Math.max(0,+bar.value-1));change()};
  $('#sink').onclick=()=>{bar.value=String(Math.min(100,+bar.value+1));change()};
  $('#checkLevel').onclick=()=>{
- if(+bar.value!==targetDepth[grade-2][scene]){errors++;$('#result').textContent='Check the depth and try again.';help();playGag();return}
+ mark23(unit(+bar.value));if(+bar.value!==targetDepth[grade-2][scene]){errors++;$('#result').textContent='Check the depth and try again.';help();playGag();return}
  taskCount++;mend();world.classList.remove('diving');beginHelm();tone(740)
  };coach(data[scene].who,line)
 }
@@ -600,7 +645,7 @@ function showMenu(menu){silence();
  let content='';
  if(menu==='crew'){
   const roles=['The fearless field expert. Finds trouble before anyone else.','The tech genius. Cracks codes and keeps the equipment running.','The wildcard. Always has a plan (whether it works is another story).'];
-  content='<div class="menu-list"><article class="crew-card"><div class="mini-pilot">'+badges[avatar]+'</div><div><b>'+esc(pilot)+'</b><p>Mission specialist · You</p></div></article>'+names.map((n,i)=>'<article class="crew-card"><img src="'+portraits[i]+'" alt="'+n+'"><div><b>'+n+'</b><p>'+roles[i]+'</p></div><button data-guide="'+i+'" '+(guide===i?'disabled':'')+'>'+ (guide===i?'Your guide':'Choose guide')+'</button></article>').join('')+'</div>';
+  content='<div class="menu-list"><article class="crew-card"><div class="mini-pilot">'+badges[avatar]+'</div><div><b>'+esc(pilot)+'</b><p>Mission specialist · You</p></div></article>'+names.map((n,i)=>'<article class="crew-card"><img src="'+portraits[i]+'" alt="'+n+'"><div><b>'+n+'</b><p>'+roles[i]+'</p><p>“'+voices23[i][0]+'”</p></div><button data-guide="'+i+'" '+(guide===i?'disabled':'')+'>'+ (guide===i?'Your guide':'Choose guide')+'</button></article>').join('')+'</div>';
  }else if(menu==='backpack'){
   content=packView()+'<h3>Vortex code · '+digits.map((v,i)=>items.length>i?v:"?").join("  ")+'</h3>'+(items.length?'<div class="menu-list">'+data.map((d,i)=>items.includes(d.item)?'<article class="loot-card">'+lootIcon(i)+'<div><b>'+d.item+'</b><p>'+lootNotes[i]+'</p></div></article>':'').join('')+'</div>':'<div class="loot-card"><div><b>Your backpack is empty.</b><p>Recover gear by solving the number challenges and completing the scene actions.</p></div></div>');
  }else if(menu==='collection'){
@@ -609,19 +654,19 @@ function showMenu(menu){silence();
  }else if(menu==='settings'){
   content=voiceSettings()+'<div class="setting-row"><div><b>Mission music</b><p>Background music during play.</p></div><button id="settingScore">'+(musicOn?'On':'Off')+'</button></div><div class="setting-row"><div><b>Sound</b><p>Theme song and mission sound effects.</p></div><button id="settingSound">'+(muted?'Off':'On')+'</button></div><div class="setting-row"><div><b>Reduced motion</b><p>Shorter scene animations.</p></div><button id="settingMotion">'+(reduceMotion?'On':'Off')+'</button></div><div class="setting-row"><div><b>Restart</b><p>Clear this mission and pick a grade again.</p></div><button id="settingRestart">Restart</button></div>';
  }
- $('#menuTitle').textContent={crew:'My crew',backpack:'Backpack',collection:'Collection',settings:'Settings'}[menu];$('#menuContent').innerHTML=content;
- document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{guide=+b.dataset.guide;showMenu('crew')});
+ $('#menuTitle').textContent={crew:'Choose your guide',backpack:'Backpack',collection:'Collection',settings:'Settings'}[menu];$('#menuContent').innerHTML=content;
+ document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{closeMenu();choose23(+b.dataset.guide)});
  if(menu==='collection')document.querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>wearStyle(+b.dataset.wear));
  if(menu==='settings'){bindVoiceSettings();$('#settingScore').onclick=()=>{musicOn=!musicOn;score();showMenu('settings')};$('#settingSound').onclick=()=>{setMute(!muted);showMenu('settings')};$('#settingMotion').onclick=()=>{setReduce(!reduceMotion);showMenu('settings')};$('#settingRestart').onclick=restartGame}
  $('#menuClose').focus()
 }
 function restartGame(){closeMenu();intro()}
-function resetProgress(){newCode();taskCount=0;finds=[];skin=new Set();scene=0;q=0;phase='home';items=[];errors=0;steps=0;busy=false;refreshNav()}
+function resetProgress(){log23=[];active23=null;newCode();taskCount=0;finds=[];skin=new Set();scene=0;q=0;phase='home';items=[];errors=0;steps=0;busy=false;refreshNav()}
 function collectReward(d){
  if(items.includes(d.item))return;items.push(d.item);$('#hot').hidden=true;const fx=$('#worldFX');if(fx)fx.classList.add('collected');
  const notice=document.createElement('div');notice.className='reward-pop';notice.innerHTML=lootIcon(scene)+' '+d.item+' recovered!';$('#map').appendChild(notice);
- tone(660,.15);tone(880,.22,.13);dialog(d.who,d.after,'discover');$('.inventory').textContent='GEAR / '+items.join(' • ');refreshNav();
- $('#panel').innerHTML='<h2>Station complete!</h2>'+ (scene<3?'<p>Code digit '+(scene+1)+' of 3 <strong class=pinDigit>'+digits[scene]+'</strong> · Saved in Backpack</p>':'')+'<p>'+d.after+'</p><button class="primary" id="advance">'+(scene===3?'Surface with the boats':scene===2?'Enter vortex code':'Dive deeper')+' ▶</button>';
+ tone(660,.15);tone(880,.22,.13);dialog(guide,banter23[guide][scene],'discover');$('.inventory').textContent='GEAR / '+items.join(' • ');refreshNav();
+ $('#panel').innerHTML='<h2>Station complete!</h2>'+ (scene<3?'<p>Code digit '+(scene+1)+' of 3 <strong class=pinDigit>'+digits[scene]+'</strong> · Saved in Backpack</p>':'')+'<p>'+banter23[guide][scene]+'</p><button class="primary" id="advance">'+(scene===3?'Surface with the boats':scene===2?'Enter vortex code':'Dive deeper')+' ▶</button>';
  $('#advance').onclick=()=>{const travel=()=>{scene++;q=0;phase='explore';busy=false;render()};if(scene===2){keypad(travel)}else travel()};
 }
 
@@ -630,7 +675,7 @@ let pilot='Rookie',avatar=0,finds=[],skin=new Set(),musicOn=true,beat=0,loopID=0
 const wildlife=['Iguana','Gator','Fox','Egret','Tree frog','Manatee'],badges=wildlife.map((name,i)=>'<bdi class="wildlife pilot'+i+'" role="img" aria-label="'+name+'"></bdi>'), extras=['Original','Reef fins','Coral crown','Storm visor','Bubble rings'];
 const esc=v=>String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 function profile(){
- return '<label class="callsign">Crew nickname <small>optional</small><input id="nick" placeholder="Rookie" maxlength="18" autocomplete="off" spellcheck="false"></label><div class="avatars" role="group" aria-label="Choose your avatar">'+badges.map((x,i)=>'<button type="button" aria-label="'+wildlife[i]+'" aria-pressed="'+(i===avatar)+'" data-face="'+i+'">'+x+'<small>'+wildlife[i]+'</small></button>').join('')+'</div>';
+ return '<label class="callsign">Crew nickname <small>required · use a made-up name</small><input id="nick" required placeholder="Your nickname" maxlength="18" autocomplete="off" spellcheck="false"></label><div class="avatars" role="group" aria-label="Choose your avatar">'+badges.map((x,i)=>'<button type="button" aria-label="'+wildlife[i]+'" aria-pressed="'+(i===avatar)+'" data-face="'+i+'">'+x+'<small>'+wildlife[i]+'</small></button>').join('')+'</div>';
 }
 function enter(){pilot=($('#nick').value||'').trim().slice(0,18)||'Rookie'}
 function bubbles(){
@@ -686,26 +731,26 @@ function wearStyle(i){
 function addSecret(){
  const pos=[[21,25],[81,22],[68,23],[83,41]][scene],map=$('#map');if(finds.includes(scene))return;
  const star=document.createElement('button');star.className='secret';if(scene===2)star.classList.add('wreckStar');star.style.left=pos[0]+'%';star.style.top=pos[1]+'%';star.setAttribute('aria-label','Collect secret sticker');star.textContent='✦';
- star.onclick=()=>{if(finds.includes(scene))return;finds.push(scene);skin.add(scene+1);star.remove();$('#explorer').dataset.skin=skinTokens();refreshNav();soundFx(2);const pop=document.createElement('div');pop.className='discovery';pop.innerHTML='<img alt="" src="'+(scene===3?fxAssets.alien:faces[scene])+'"><div>Sticker found!<br>'+extras[scene+1]+' equipped</div>';map.appendChild(pop);later(()=>pop.remove(),2000);$('#starcount').textContent='✦ '+finds.length+'/4'};
+ star.onclick=()=>{if(finds.includes(scene))return;finds.push(scene);skin.add(scene+1);star.remove();$('#explorer').dataset.skin=skinTokens();refreshNav();soundFx(2);const pop=document.createElement('div');pop.className='discovery';pop.innerHTML='<img alt="" src="'+(scene===3?'sea.webp':faces[scene])+'"><div>Sticker found!<br>'+extras[scene+1]+' equipped</div>';map.appendChild(pop);later(()=>pop.remove(),2000);$('#starcount').textContent='✦ '+finds.length+'/4'};
  map.appendChild(star)
 }
 const systems=[
  ['scan','lever','dial'],['wire','wire','lever'],['dial','lever','scan'],['lever','dial','wire']
 ];
 
-function certificate(){
+function certificate(){$('#review23').hidden=true;
  victorySound();const cert=$('#award');cert.hidden=false;cert.innerHTML='<div class="cert-inner"><div class="confetti" aria-hidden="true">'+Array.from({length:24},(_,i)=>'<i style="left:'+i*4+'%;animation-delay:'+i%6*.1+'s"></i>').join('')+'</div><div class="ribbon">★ LOST AT SEA &nbsp; / &nbsp; DIVE CREW ★</div><div class="team">'+faces.slice(0,3).map(src=>'<img alt="" src="'+src+'">').join('')+'</div><b>THINK OR ELSE! · BERMUDA TRIANGLE</b><h2>Mission Specialist</h2><h1>'+badges[avatar]+' '+esc(pilot)+'</h1><p>Completed Lost at Sea · Grade '+grade+' · Set '+'ABC'[edition]+' · '+gradeTopics[grade]+'</p><p>' +bank[grade].flat().length+' challenges solved · '+taskCount+' field tasks · 4 objectives recovered · '+finds.length+' secret stickers</p><p>✦ &nbsp; Cat &nbsp; • &nbsp; Raccoon &nbsp; • &nbsp; Squirrel &nbsp; ✦</p><button class="primary" onclick="printAward()">Print or save PDF</button> <button onclick="document.querySelector(\'#award\').hidden=true">Close</button></div>';cert.scrollIntoView({block:'center'})
 }
 
 function printAward(){document.body.classList.add('printing');window.print()}
 window.onafterprint=()=>document.body.classList.remove('printing');
-function intro(){resetCut();pilot='Rookie';avatar=0;document.body.classList.remove('printing');
+function intro(){document.body.classList.remove('print23');resetCut();pilot='Rookie';avatar=0;document.body.classList.remove('printing');
  clear();resetProgress();grade=0;
- root.innerHTML=`<section class="home-card"><div class="brand-panel"><img class="home-art" src="${fxAssets.hero}" alt="Think or Else! crew on their Bermuda Triangle adventure"><div class="brand-line">Teacher-created. Kid-inspired. Imagination-powered.</div></div><div class="home-controls"><small>Decimals &amp; place value</small><h1>Lost at Sea</h1><p>Three boats vanished. Their distress call came from tomorrow.</p>${profile()}<select id="grade" aria-label="Choose grade or level"><option value="" selected disabled>Choose grade or level</option><option value="2">Grade 2 · Place value</option><option value="3">Grade 3 · Rounding</option><option value="4">Grade 4 · Tenths and hundredths</option><option value="5">Grade 5 · Decimal operations</option></select><select disabled id="trip" aria-label="Question set"><option value="0">Set A · Blue current</option><option value="1">Set B · Coral run</option><option value="2">Set C · Midnight tide</option></select><div id="level-help">Three sets per grade. A new set is suggested each time you play.</div><button class="primary" id="play" disabled>▶ Play intro</button><button id="skip" disabled>Skip intro</button></div></section>`;
+ root.innerHTML=`<section class="home-card"><div class="brand-panel"><img class="home-art" src="${fxAssets.hero}" alt="Think or Else! crew on their Bermuda Triangle adventure"><div class="brand-line">Teacher-created. Kid-inspired. Imagination-powered.</div></div><div class="home-controls"><small>Decimals &amp; place value</small><h1>Lost at Sea</h1><p>Three boats vanished. Their distress call came from tomorrow.</p>${profile()}<div><b>Choose your guide</b><div class="crew23">${names.map((name,i)=>`<button type="button" id="pick23${i}" aria-pressed="${guide===i}"><img src="${portraits[i]}" alt="">${name}</button>`).join('')}</div><span id="quote23" aria-live="polite"></span></div><select id="grade" aria-label="Choose grade or level"><option value="" selected disabled>Choose grade or level</option><option value="2">Grade 2 · Place value</option><option value="3">Grade 3 · Rounding</option><option value="4">Grade 4 · Tenths and hundredths</option><option value="5">Grade 5 · Decimal operations</option></select><select disabled id="trip" aria-label="Question set"><option value="0">Set A · Blue current</option><option value="1">Set B · Coral run</option><option value="2">Set C · Midnight tide</option></select><div id="level-help">Three sets per grade. A new set is suggested each time you play.</div><small id="notice23" role="status"></small><button class="primary" id="play" disabled>▶ Play intro</button><button id="skip" disabled>Skip intro</button></div></section>`;
  document.querySelectorAll('[data-face]').forEach(b=>b.onclick=()=>{avatar=+b.dataset.face;document.querySelectorAll('[data-face]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
-$('#nick').oninput=enter;
- const select=$('#grade'),play=$('#play'),skip=$('#skip');select.onchange=()=>{grade=Number(select.value)||0;play.disabled=skip.disabled=!grade;selectTrip();$('#level-help').textContent=grade?'20 puzzles · Money + '+gradeTopics[grade]:'Three sets per grade. A new set is suggested each time you play.'};
- play.onclick=()=>{enter();grade=Number(select.value)||0;if(grade){phase='intro';opening()}};skip.onclick=()=>{enter();grade=Number(select.value)||0;if(grade)start()};
+$('#nick').oninput=()=>{enter();ready23()};prep23();
+ const select=$('#grade'),play=$('#play'),skip=$('#skip');select.onchange=()=>{grade=Number(select.value)||0;ready23();selectTrip();$('#level-help').textContent=grade?'20 puzzles · Money + '+gradeTopics[grade]:'Three sets per grade. A new set is suggested each time you play.'};
+ play.onclick=()=>{if(!ready23())return;enter();grade=Number(select.value)||0;if(grade){phase='intro';opening()}};skip.onclick=()=>{if(!ready23())return;enter();grade=Number(select.value)||0;if(grade)start()};
 }
 function opening(){clear();root.innerHTML=`<section class="opening-player" aria-label="Think or Else! animated cartoon opening"><video id="openingVideo" aria-label="Animated opening with the Secret Missions sung theme song and on-screen lyrics" playsinline preload="auto" poster="${fxAssets.hero}"></video><div id="pilotComms" hidden>${badges[avatar]}<div><small>PILOT · ${esc(pilot)}</small><strong id="transmit">SCANNING</strong></div></div><div class="opening-controls"><p id="openingStatus"></p><button class="primary" id="skip">Skip to adventure ▶</button></div></section>`;const v=$('#openingVideo');v.ontimeupdate=()=>{const t=v.currentTime,c=$('#pilotComms');if(!c)return;const scan=t>=4.8&&t<5.95,jump=t>=10.08&&t<11.38;c.hidden=!(scan||jump||t>12.33);$('#transmit').textContent=scan?'TRACKING':jump?'WARP DRIVE':'YOU’RE IN!'};v.src=openingVideoData;v.muted=muted;v.onended=start;v.onerror=()=>{$('#openingStatus').textContent='Opening video could not play. You can still start the adventure.'};$('#skip').onclick=start;const play=v.play();if(play&&play.catch)play.catch(()=>{if($('#openingVideo')===v){v.controls=true;$('#openingStatus').textContent='Tap play on the video, or skip to the adventure.'}})}
 function start(){if(!bank[grade])return intro();try{localStorage.setItem('toe.reef.v1.'+grade,String((edition+1)%3))}catch{}clear();mishapIndex=0;resetProgress();phase='explore';render()}
@@ -736,7 +781,7 @@ function scratchTools(host){
  pen.onclick=()=>mode(false);eraser.onclick=()=>mode(true);undo.onclick=()=>{if(active===null){strokes.pop();draw()}};clear.onclick=()=>{if(active===null){strokes=[];draw();notes.querySelector('textarea').value=''}}
 }
 
-function question(){traceRun(q);let a=bank[grade][scene][q];coach(data[scene].who,a[0]);if(q===4)return shop22(a);$('#panel').innerHTML=`<small>CHALLENGE ${q+1}/${bank[grade][scene].length}</small><h2>${mathText(a[0])}</h2>${a[4]?'<div class="fraction-figure">'+fractionVisual(a[4])+'</div>':''}<div class="answers ${a[1].some(v=>typeof v!=='string')?'visual-answers':''}">${a[1].map((v,i)=>`<button data-i="${i}">${optionMarkup(v).replaceAll("→"," → ")}</button>`).join('')}</div><p id="feedback" aria-live="polite"></p><button id="hint">Hint 1 of 3</button><div id="gag" hidden></div><div id="lesson" role="status" hidden></div>`;scratchTools($('#panel'));const help=bindHints('#hint',lessonForQuiz());document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(+b.dataset.i!==a[2]){errors++;b.disabled=true;$('#feedback').innerHTML='Try again. Check the hint below.';help();playGag();tone(150);return}document.querySelectorAll('[data-i]').forEach(x=>x.disabled=true);$('#hint').disabled=true;$('#lesson').hidden=true;$('#gag').hidden=true;b.style.background='#177b63';tone(660);tone(880,.2,.13);dialog(q%3,['Nice work!','That’s the one!','Way to go!'][q%3],'win');mend();restoreLink();if(window.innerWidth<801)$('#map').scrollIntoView({block:'nearest'});$('#feedback').innerHTML='<button class="primary" id="next">Continue ▶</button>';$('#next').onclick=()=>{q++;if(q===bank[grade][scene].length){ $('#links').style.display='none';fieldTask() }else question()}})}
+function question(){traceRun(q);let a=bank[grade][scene][q];track23(a[0],a[1][a[2]],a[4],'Question '+(q+1));coach(data[scene].who,a[0]);if(q===4){if(grade<4)active23.correct+='¢';return shop22(a)}$('#panel').innerHTML=`<small>CHALLENGE ${q+1}/${bank[grade][scene].length}</small><h2>${mathText(a[0])}</h2>${a[4]?'<div class="fraction-figure">'+fractionVisual(a[4])+'</div>':''}<div class="answers ${a[1].some(v=>typeof v!=='string')?'visual-answers':''}">${a[1].map((v,i)=>`<button data-i="${i}">${optionMarkup(v).replaceAll("→"," → ")}</button>`).join('')}</div><p id="feedback" aria-live="polite"></p><button id="hint">Hint 1 of 3</button><div id="gag" hidden></div><div id="lesson" role="status" hidden></div>`;scratchTools($('#panel'));const help=bindHints('#hint',lessonForQuiz());document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{mark23(a[1][+b.dataset.i]);if(+b.dataset.i!==a[2]){errors++;b.disabled=true;$('#feedback').innerHTML='Try again. Check the hint below.';help();playGag();tone(150);return}document.querySelectorAll('[data-i]').forEach(x=>x.disabled=true);$('#hint').disabled=true;$('#lesson').hidden=true;$('#gag').hidden=true;b.style.background='#177b63';tone(660);tone(880,.2,.13);dialog(guide,voices23[guide][1+(q+scene)%4],'win');mend();restoreLink();if(window.innerWidth<801)$('#map').scrollIntoView({block:'nearest'});$('#feedback').innerHTML='<button class="primary" id="next">Continue ▶</button>';$('#next').onclick=()=>{q++;if(q===bank[grade][scene].length){ $('#links').style.display='none';fieldTask() }else question()}})}
 
 
 
@@ -745,12 +790,12 @@ function finishLaunch(v){
  v.onended=null;v.onerror=null;v.pause();
  try{if(Number.isFinite(v.duration)&&v.duration>0&&v.currentTime<v.duration-.2)v.currentTime=v.duration-.06}catch(e){}
  phase='complete';refreshNav();$('#launchStatus').textContent='Time restored · All boats safe';$('#skipLaunch').hidden=true;
- $('#launchPanel').innerHTML=`<h2>MISSION COMPLETE!</h2><p>${badges[avatar]} ${esc(pilot)} · Grade ${grade} · ${finds.length}/4 secret stickers</p><button class="primary claim" onclick="certificate()">★ Reveal my certificate</button> <p>${bank[grade].flat().length} number challenges, ${taskCount} dives and four piloting missions solved · Set ${'ABC'[edition]}. ${items.length} mission objectives recovered.</p><p>Extra attempts: ${errors}</p><button class="primary" onclick="intro()">Play again</button> <button onclick="teacher()">Teacher answer guide</button><p class="teaser">COMING NEXT · Egypt: The Pharaoh’s Glitch</p><p>A pyramid is rebuilding itself. From the inside.</p>`;
+ $('#launchPanel').innerHTML=`<h2>MISSION COMPLETE!</h2><p>${badges[avatar]} ${esc(pilot)} · Grade ${grade} · ${finds.length}/4 secret stickers</p><button class="primary claim" onclick="certificate()">★ Reveal my certificate</button> <p>${bank[grade].flat().length} number challenges, ${taskCount} dives and four piloting missions solved · Set ${'ABC'[edition]}. ${items.length} mission objectives recovered.</p><p>Extra attempts: ${errors}</p><button class="primary" onclick="intro()">Play again</button> <button class="primary" onclick="review23()">Teacher &amp; parent record</button> <button onclick="openKey23()">Answer key ↗</button><p class="teaser">COMING NEXT · Egypt: The Pharaoh’s Glitch</p><p>A pyramid is rebuilding itself. From the inside.</p>`;
  dialog(0,wins[8],'win');victorySound();
 }
 function finale(){
  stopScore();phase='launching';refreshNav();
- root.innerHTML=`<h2>05 / Back to the surface!</h2><section class="opening-player launch-player" aria-label="Submarine rescue"><video id="launchVideo" aria-label="Three boats reach safety at sunrise" playsinline preload="auto" poster="${launchPosterData}"></video><div class="opening-controls"><p id="launchStatus" aria-live="polite">Surfacing…</p><button id="skipLaunch">Skip rescue ▶</button></div></section><div class="dialog" id="dialog"></div><div class="panel launch-panel" id="launchPanel"><h2>All systems go!</h2><p>All four objectives recovered. Bring the boats home.</p></div><section id="award" hidden></section>`;
+ root.innerHTML=`<h2>05 / Back to the surface!</h2><section class="opening-player launch-player" aria-label="Submarine rescue"><video id="launchVideo" aria-label="Three boats reach safety at sunrise" playsinline preload="auto" poster="${launchPosterData}"></video><div class="opening-controls"><p id="launchStatus" aria-live="polite">Surfacing…</p><button id="skipLaunch">Skip rescue ▶</button></div></section><div class="dialog" id="dialog"></div><div class="panel launch-panel" id="launchPanel"><h2>All systems go!</h2><p>All four objectives recovered. Bring the boats home.</p></div><section id="award" hidden></section><section class="panel" id="review23" hidden></section>`;
  dialog(1,wins[7]);
  const v=$('#launchVideo');v.muted=muted;$('#skipLaunch').onclick=()=>finishLaunch(v);
  if(reduceMotion){v.poster=launchRestData;finishLaunch(v);return}
@@ -758,7 +803,8 @@ function finale(){
  v.onerror=()=>{if($('#launchVideo')===v){v.poster=launchRestData;$('#launchStatus').textContent='The rescue video could not play. You can still finish the mission.';$('#skipLaunch').textContent='Finish mission ▶'}};
  const play=v.play();if(play&&play.catch)play.catch(()=>{if($('#launchVideo')===v&&phase==='launching'){v.controls=true;$('#launchStatus').textContent='Tap play to watch the rescue, or skip to finish.'}});
 }
-function teacher(){document.body.classList.remove('printing');clear();root.innerHTML=`<div class="panel"><h2>Teacher guide • Grade ${grade} · Set ${'ABC'[edition]}</h2><p>${bank[grade].flat().length} number challenges. ${gradeTopics[grade]} and money.</p>${bank[grade].map((a,i)=>`<h3>${data[i].title}</h3>${a.map(x=>`<p>${mathText(x[0])} <b>${mathText(optionLabel(x[1][x[2]]))}</b>${typeof x[1][x[2]]!=='string'?'<span class="teacher-diagram">'+fractionVisual(x[1][x[2]].visual)+'</span>':''}</p>`).join('')}<p>Depth lock · ${field[grade-2][i]} <b>${grade<4?targetDepth[grade-2][i]:(targetDepth[grade-2][i]/100).toFixed(2)}</b></p>`).join('')}<button onclick="intro()">Back to start</button></div>`}$('#restart').onclick=restartGame;$('#mute').onclick=()=>setMute(!muted);
+function openKey23(){window.open(location.pathname+'?grade='+grade+'&set='+(edition+1)+'&guide=yes','_blank','noopener')}
+function teacher(){document.body.classList.remove('printing');clear();root.innerHTML=`<div class="panel"><h2>Teacher guide • Grade ${grade} · Set ${'ABC'[edition]}</h2><p>${bank[grade].flat().length} number challenges. ${gradeTopics[grade]} and money.</p>${bank[grade].map((a,i)=>`<h3>${data[i].title}</h3>${a.map((x,j)=>`<p>${j+1}. ${mathText(x[0])}${x[4]?fractionVisual(x[4]):''} <b>${mathText(optionLabel(x[1][x[2]]))}</b>${typeof x[1][x[2]]!=='string'?'<span class="teacher-diagram">'+fractionVisual(x[1][x[2]].visual)+'</span>':''}</p>`).join('')}<p>Depth lock · ${field[grade-2][i]} <b>${grade<4?targetDepth[grade-2][i]:(targetDepth[grade-2][i]/100).toFixed(2)}</b></p>`).join('')}<button onclick="intro()">Back to start</button></div>`}$('#restart').onclick=restartGame;$('#mute').onclick=()=>setMute(!muted);
 document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>showMenu(b.dataset.menu));
 $('#goHome').onclick=e=>{e.preventDefault();showMenu('home')};$('#menuClose').onclick=closeMenu;$('#menuLayer').onclick=e=>{if(e.target===$('#menuLayer'))closeMenu()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
