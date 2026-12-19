@@ -15,6 +15,7 @@ function filter(){
  const lang=tabs[2].getAttribute('aria-pressed')==='true';
  $('#later').hidden=!lang;$('.cards').hidden=lang;skill.parentElement.hidden=lang;
  all('#missions article').forEach((card,i)=>{card.hidden=skill.selectedIndex>0&&skill.selectedIndex!==i+1;card.querySelector('.grades').textContent=grade.value?'Grade '+grade.value:'Grades 2–5'});
+ $('#dive').href='bermuda.html'+(grade.value?'?grade='+grade.value:'');
  $('#launch').href='area51.html'+(grade.value?'?grade='+grade.value:'')
 }
 tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));filter()});
@@ -22,11 +23,13 @@ $('#toMath').onclick=()=>{skill.selectedIndex=0;tabs[1].click()};
 grade.onchange=()=>{if(grade.value){level.value=grade.value;teacher()}filter()};skill.onchange=filter;filter();
 function teacher(){
  $('#message').textContent='';$('#manual').hidden=true;
- $('#goal').textContent=['Split circles and rectangles into equal parts. Recognize halves, thirds and fourths.','Read fraction models, follow number lines and compare fractions.','Regroup mixed numbers, compare fractions and solve multi-step problems.','Add and subtract fractions with unlike denominators, multiply and divide fractions, and solve fuel problems.'][level.value-2];
- $('#manual').value=new URL('area51.html?grade='+level.value,location.href).href;
+ const game=$('#game').value;
+ $('#goal').textContent=game==='bermuda'?['Read hundreds, tens and ones and compare whole numbers.','Round to tens and hundreds, then use place value to compare depths.','Read and compare tenths and hundredths.','Compare thousandths, round decimals and calculate changes in fuel.'][level.value-2]:['Split circles and rectangles into equal parts. Recognize halves, thirds and fourths.','Read fraction models, follow number lines and compare fractions.','Regroup mixed numbers, compare fractions and solve multi-step problems.','Add and subtract fractions with unlike denominators, multiply and divide fractions, and solve fuel problems.'][level.value-2];
+ $('#manual').value=new URL(game+'.html?grade='+level.value,location.href).href;
  $('#guide').href=$('#manual').value+'&guide=yes'
 }
-level.onchange=teacher;teacher();
+all('article.live').forEach(card=>card.querySelector('.cover').onclick=()=>card.querySelector('a').click());
+$('#game').onchange=teacher;level.onchange=teacher;teacher();
 $('#copy').onclick=async()=>{
  const field=$('#manual');
  try{await navigator.clipboard.writeText(field.value);$('#message').textContent='Grade '+level.value+' game link copied.'}
