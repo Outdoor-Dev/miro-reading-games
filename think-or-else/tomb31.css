@@ -1,0 +1,49 @@
+#fx31{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:18px}
+#stage #explorer{z-index:2}
+#stage .target30,#stage #jump31{z-index:5}
+#stage #charge{display:none}
+#stage #jump31{position:absolute;translate:-50% -50%;background:#dbff4f;color:#180939;border:3px solid white;border-radius:25px;box-shadow:0 0 23px #afff00;font-size:clamp(15px,2.5vw,24px);white-space:nowrap}
+.doorframe31{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);height:70%;aspect-ratio:300/380;max-width:52%;overflow:hidden;box-shadow:0 0 25px #ffaf37,inset 0 0 25px #36ffef;border:5px ridge #ffca55;background:radial-gradient(ellipse,#fff8c5,#1dfadd8c 20%,#16062d99 70%);border-radius:5%}
+#door31{height:100%;transition:transform .9s cubic-bezier(.3,.1,.1,1.15);background:#41213a}
+#door31 svg{object-fit:cover}
+#river31{position:absolute;left:0;right:0;top:94%;height:100%;background:linear-gradient(#12ffffcf,#008bbcda 12%,#2141b5ed 40%,#21144e);transition:top 1.4s ease;box-shadow:0 -4px 19px #2bfbff}
+#river31:before{content:"";position:absolute;inset:-12px -80px auto;height:26px;background:radial-gradient(ellipse at 50% 100%,#00bacb 48%,#baffff 52% 64%,transparent 67%) 0 0 / 78px 24px;animation:tide31 2.3s linear infinite}
+#river31 i{position:absolute;border:2px solid #87fbff;border-radius:100%;height:15px;width:15px;animation:foam31 3.2s linear infinite}
+.slab31{position:absolute;width:15%;height:13%;border-radius:20% 24% 10% 12%;background:linear-gradient(170deg,#ffefb0,#ffba40 55%,#d36b25 56%,#854139);border:3px solid #361039;box-shadow:inset 0 4px #fff6b6,0 7px #4d153c,0 10px 16px cyan;color:#612434;display:grid;place-items:center;transform:translateY(50vh);transition:transform .7s cubic-bezier(.1,.6,.25,1.35)}
+.raised31{transform:none}
+#scarab31,#pursuit31,#rock31,#rift31{position:absolute;transition:all 1s;aspect-ratio:1}
+#scarab31{left:50%;top:39%;width:min(32%,32vh);translate:-50% -50%;filter:grayscale(.75);animation:fly31 2s infinite alternate ease-in-out}
+#pursuit31{top:51%;left:-24%;width:min(24%,24vh);animation:fly31 .55s infinite alternate}
+.freeze31{animation:none!important;filter:drop-shadow(0 0 20px cyan) hue-rotate(156deg)}
+.beam31{position:absolute;top:40%;left:-2%;width:54%;background:#98ffff;height:5px;box-shadow:0 0 9px cyan,0 0 17px #b9ffff;transform-origin:right;rotate:-19deg;opacity:0}
+.awake31 .beam31{opacity:1}
+#rock31{left:-28%;top:39%;width:min(31%,30vh);border-radius:50%;border:5px solid #270d2f;box-shadow:inset 8px 9px 0 #ffca74,inset -12px -16px 0 #2f0a318f,0 8px 9px #23103896;background:repeating-conic-gradient(#883743 0deg 25deg,#b8583e 27deg 52deg,#632744 54deg 60deg);display:grid;place-items:center}
+#rock31:before{content:"☥";border:5px solid #63283e;color:#ffcb34;background:#783744;border-radius:50%;width:70%;height:70%;display:grid;place-items:center;font-size:min(10vw,10vh)}
+#rift31{width:min(44%,44vh);left:71%;top:48%;translate:-50% -50%;border-radius:100%;border:6px double #ffe74d;box-shadow:0 0 30px #ff0097,inset 0 0 24px white;background:radial-gradient(circle,#fff 2%,#25ffff 6%,transparent 40%),repeating-conic-gradient(#15053a,#3f17ac,#ed17ad,#210647 60deg);animation:spin31 7s linear infinite;scale:.25}
+.released31 #rift31{scale:3!important}
+.released31 #rock31,.released31 #pursuit31{scale:0;translate:35vw -10vh}
+.released31 .doorframe31{opacity:.1;transition:opacity .8s}
+.oops31,.fixed31{position:absolute;left:50%;top:48%;translate:-50% -50%;height:min(90%,370px);aspect-ratio:280/258;max-width:86%;pointer-events:none;z-index:7;filter:drop-shadow(0 0 18px #00ffd5);background:radial-gradient(ellipse,#1a052add,transparent 70%)}
+.oops31 svg,.fixed31 svg{overflow:visible}
+.limb31{transform-origin:166px 165px}
+.oops31 .limb31{transform:translate(41px,62px) rotate(132deg);animation:loose31 .7s ease-out}
+.fixed31 .limb31{animation:attach31 .45s both}
+.fixed31{animation:bye31 .3s .45s both}
+#stage #field30.riverTask{background:none;box-shadow:none;border:none;width:80%;top:62%;padding:0;min-width:0}
+#field30.riverTask .row{justify-content:space-between}
+#stage #field30.riverTask button{flex:0 1 20%;padding:8px 1px;background:linear-gradient(#ffefac,#f9a33d);color:#331237!important;box-shadow:0 6px #7e3b3d,0 0 14px cyan;font-size:clamp(15px,3vw,23px)!important}
+#stage #field30.riverTask button:disabled{opacity:1;background:#69ffbc}
+#stage #challenge .options button{font-variant-numeric:tabular-nums}
+@keyframes loose31{0%{transform:none}55%{transform:translate(55px,-58px) rotate(69deg)}}
+@keyframes attach31{from{transform:translate(41px,62px) rotate(132deg)}to{transform:none}}
+@keyframes bye31{to{scale:0;opacity:0}}
+@keyframes spin31{to{transform:rotate(1turn)}}
+@keyframes fly31{from{transform:translateY(-4%) rotate(-5deg)}to{transform:translateY(6%) rotate(4deg)}}
+@keyframes tide31{to{transform:translateX(78px)}}
+@keyframes foam31{from{top:72%;opacity:.8}to{top:0;opacity:0}}
+.reduce-motion #sky *{transition:none!important;animation:none!important}
+#stage #sky #next{position:absolute;z-index:5;left:var(--nx);top:var(--ny);transform:translate(-50%,-50%);background:linear-gradient(140deg,#fff8aa,#c2ff29);color:#271141;border:3px solid white;font-weight:900;box-shadow:0 0 12px #fcfc78,0 6px 0 #371240;white-space:nowrap;font-size:clamp(14px,2vw,20px);padding:10px 15px;border-radius:40px}
+#stage #challenge #feedback:empty{display:none}
+#stage #field30.riverTask .row button{min-width:0}
+#stage #field30.riverTask .seal:empty{display:none}
+#stage #sky .oops31{pointer-events:none}

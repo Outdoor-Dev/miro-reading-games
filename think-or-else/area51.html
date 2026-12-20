@@ -612,7 +612,7 @@ function restoreLink(){
  tone(440+q*110,.24,.32);
 }
 function playGag(){
- const slot=$('#sceneCut');if(!slot||broken)return;
+ const slot=$('#sceneCut');if(!slot)return;if(broken){if(!reduceMotion)slot.animate?.([{translate:'-2% 0'},{translate:'2% 0'},{translate:'0 0'}],{duration:210});return;}
  resetCut();broken=true;
  const variant=mishapIndex++%3,part=['arm','antenna','boot'][variant];
  const still=reduceMotion||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -933,7 +933,7 @@ function wearStyle(i){
 function addSecret(){
  const pos=[[21,25],[81,22],[26,72],[83,41]][scene],map=$('#map');if(finds.includes(scene))return;
  const star=document.createElement('button');star.className='secret';star.style.left=pos[0]+'%';star.style.top=pos[1]+'%';star.setAttribute('aria-label','Collect secret sticker');star.textContent='✦';
- star.onclick=()=>{if(finds.includes(scene))return;finds.push(scene);skin.add(scene+1);star.remove();$('#explorer').dataset.skin=skinTokens();refreshNav();soundFx(2);const pop=document.createElement('div');pop.className='discovery';pop.innerHTML='<img alt="" src="'+(scene===3?fxAssets.alien:faces[scene])+'"><div>Sticker found!<br>'+extras[scene+1]+' equipped</div>';map.appendChild(pop);later(()=>pop.remove(),2000);$('#starcount').textContent='✦ '+finds.length+'/4'};
+ star.onclick=()=>{if(finds.includes(scene))return;finds.push(scene);skin.add(scene+1);star.remove();$('#explorer').dataset.skin=skinTokens();refreshNav();soundFx(2);if(!reduceMotion)$('#starcount').animate?.([{color:'#fff',scale:'1.35'},{color:'#ffda37',scale:'1'}],{duration:550});$('#starcount').textContent='✦ '+finds.length+'/4'};
  map.appendChild(star)
 }
 const systems=[

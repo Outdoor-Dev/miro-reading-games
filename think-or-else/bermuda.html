@@ -621,7 +621,7 @@ function shop22(a){
 }
 
 function playGag(){
- const slot=$('#sceneCut');if(!slot||broken)return;resetCut();broken=true;
+ const slot=$('#sceneCut');if(!slot)return;if(broken){if(!reduceMotion)slot.animate?.([{translate:'-2% 0'},{translate:'2% 0'},{translate:'0 0'}],{duration:210});return;}resetCut();broken=true;
  const flipped=mishapIndex++%2;
  slot.hidden=false;slot.setAttribute('aria-label','The octopus lost a tentacle! Try again to reattach it.');
  const arm=(d,c)=>'<path d="'+d+'" stroke="#100b24" stroke-width="32"/><path d="'+d+'" stroke="'+c+'" stroke-width="22"/><path d="'+d+'" stroke="#ff95c5" stroke-dasharray="1 12" stroke-width="6"/>';
@@ -807,7 +807,7 @@ function wearStyle(i){
 function addSecret(){
  const pos=[[21,25],[81,22],[68,23],[83,41]][scene],map=$('#map');if(finds.includes(scene))return;
  const star=document.createElement('button');star.className='secret';if(scene===2)star.classList.add('wreckStar');star.style.left=pos[0]+'%';star.style.top=pos[1]+'%';star.setAttribute('aria-label','Collect secret sticker');star.textContent='✦';
- star.onclick=()=>{if(finds.includes(scene))return;finds.push(scene);skin.add(scene+1);star.remove();$('#explorer').dataset.skin=skinTokens();refreshNav();soundFx(2);const pop=document.createElement('div');pop.className='discovery';pop.innerHTML='<img alt="" src="'+(scene===3?'sea.webp':faces[scene])+'"><div>Sticker found!<br>'+extras[scene+1]+' equipped</div>';map.appendChild(pop);later(()=>pop.remove(),2000);$('#starcount').textContent='✦ '+finds.length+'/4'};
+ star.onclick=()=>{if(finds.includes(scene))return;finds.push(scene);skin.add(scene+1);star.remove();$('#explorer').dataset.skin=skinTokens();refreshNav();soundFx(2);if(!reduceMotion)$('#starcount').animate?.([{color:'#fff',scale:'1.35'},{color:'#ffda37',scale:'1'}],{duration:550});$('#starcount').textContent='✦ '+finds.length+'/4'};
  map.appendChild(star)
 }
 const systems=[
