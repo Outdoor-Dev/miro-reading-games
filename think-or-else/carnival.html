@@ -509,4 +509,18 @@ body.reduce-motion *{animation-duration:0.15s!important;animation-delay:0s!impor
 }
 }
 </style>
-<dialog id="modal"></dialog><dialog id="pad"></dialog><script src="skills33.js"></script><script src="story31.js"></script><script src="cues33.js"></script><script src="carnivalvoice.js"></script><script src="record33.js"></script><script src="fair38.js"></script></html>
+<style>
+#sky #solved39,#sky #spin39{position:absolute;inset:0;pointer-events:none;background-size:100% 100%;transition:clip-path .6s ease,transform .55s ease}
+#sky #solved39{background-image:url(pass39.webp);clip-path:inset(88% 57% 11% 24%)}
+#sky[data-stop="1"] #solved39{background-image:url(clear39.webp);clip-path:inset(40% 9% 60% 66%)}
+#sky #spin39{left:15.8%;top:31.6%;width:17.4%;height:34%;background:url(popcorn39.webp) 19.13% 47.88%/574.71% 294.12%;clip-path:ellipse(49% 49%)}
+#stage #sky .touch39{position:absolute;z-index:5;cursor:pointer;touch-action:manipulation}
+#stage:has(#sky[data-stop="0"]) .title,#stage:has(#sky[data-stop="1"]) .title{top:3px;left:5px;transform:none;font-size:12px;padding:4px 7px}
+#stage #challenge:has(#repeat30){max-width:min(96%,680px)}
+#stage #sky[data-stop="0"] .choicePoint,#stage #sky[data-stop="1"] .choicePoint{transform:translate(-50%,-100%)}
+#stage #sky[data-stop="0"] .choicePoint:after,#stage #sky[data-stop="1"] .choicePoint:after{left:50%}
+#stage #sky[data-stop="0"] #explorer,#stage #sky[data-stop="1"] #explorer{font-size:min(5.2cqw,3.8cqh)}
+#stage #sky #fixes{z-index:1}
+.reduce-motion #sky #spin39,.reduce-motion #sky #solved39{transition:none}
+@media(max-width:600px){#stage #challenge:has(#repeat30) h2{font-size:15px}#stage #challenge:has(#repeat30) small{display:none}}
+</style><dialog id="modal"></dialog><dialog id="pad"></dialog><script src="skills33.js"></script><script src="story31.js"></script><script src="cues33.js"></script><script src="carnivalvoice.js"></script><script src="record33.js"></script><script src="fair39.js"></script></html>
