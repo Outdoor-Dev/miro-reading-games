@@ -428,4 +428,27 @@ body.reduce-motion *{animation-duration:0.15s!important;animation-delay:0s!impor
 #run .bubble33.bad{color:#ff386f;background:radial-gradient(circle at 30% 20%,#ff648e,#9f002e)}
 #run .bubble33 b{color:#180e3b;text-shadow:none}
 #run #hud{position:absolute;top:15px;left:8px;font-size:16px;transform:none;max-width:65%;padding:6px 10px;background:#1c0d3d;border-radius:12px}
-</style><dialog id="modal"></dialog><dialog id="pad"></dialog><script src="skills33.js"></script><script src="story31.js"></script><script src="cues33.js"></script><script src="carnivalvoice.js"></script><script src="record33.js"></script><script src="intro33.js"></script><script src="carnival33.js"></script></html>
+</style><style>#jolt{position:absolute;overflow:visible;width:min(18%,19vh);height:47%;left:71%;top:24%;pointer-events:none;filter:drop-shadow(0 3px 3px #210333);z-index:3}
+#jolt .piece{transition:transform .46s cubic-bezier(.3,1.55,.5,1);transform-box:fill-box;transform-origin:center}
+#jolt.broken .piece{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}
+#device33.fried svg{rotate:13deg;filter:grayscale(.8) drop-shadow(0 0 9px red)}
+#hazard{position:absolute;top:2%;left:50%;translate:-50%;border-radius:10px;padding:5px 9px;background:#230836ec;color:#ff769a;letter-spacing:.08em;font-size:12px;pointer-events:none;z-index:2;white-space:nowrap}
+#hazard b{display:block}#hazard i{display:inline-block;width:15px;height:5px;background:#ff2857;box-shadow:0 0 6px #ff2456;animation:alarm .7s infinite alternate;animation-delay:calc(var(--i)*.11s);margin:0 2px}
+@keyframes alarm{to{opacity:.34}}
+#hazard i.restored{background:#acff33;box-shadow:0 0 6px #adff33;animation:none}#hazard.safe{color:#beff39}
+.junk{position:absolute;top:70%;pointer-events:none;display:grid;place-items:center;filter:drop-shadow(1px 2px 2px #1c042b);color:#280d45;font-size:19px}
+#sky>.junk{animation:leak 3.3s linear infinite;opacity:0}
+@keyframes leak{0%{transform:translateY(0) rotate(-30deg);opacity:0}20%,70%{opacity:1}100%{transform:translateY(-24vh) rotate(45deg);opacity:0}}
+.item0{background:#ffdc3c;border:2px dashed #922c2c;width:39px;height:23px;border-radius:4px;line-height:1}
+.item1{width:18px;height:18px;border-radius:50%;background:#ffd344;box-shadow:-6px -4px #fff7bc,6px -6px #fff1b2,0 -10px #fff,0 5px #fff1b3}
+.item2{width:27px;height:33px;background:radial-gradient(circle at 32% 24%,white 6%,var(--paint) 18%,var(--paint) 56%,#752155);border-radius:50%}
+.item2:after{content:"";position:absolute;top:100%;height:18px;border-left:1px solid white}
+.item3{font-size:29px;color:#ffec29;text-shadow:0 0 6px #f20}
+#task33{z-index:8}#sky:has(#task33) #jolt{top:50%;height:30%;left:81%;opacity:.88}
+#run canvas{display:block;touch-action:none;cursor:crosshair}
+#run .leave{z-index:3}#run #hud{pointer-events:none;z-index:2}
+#run .scoreBoard{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:14px;background:#0c0426dc;color:white}
+#run .scoreBoard h2{font-size:clamp(26px,5vw,64px);color:#daff46;margin:0}
+#escape30{background-image:url(fair3.webp)!important}#escape30 .warp{display:none}
+@media(max-height:500px){#hazard{top:0;font-size:10px;padding:2px 5px}#sky #device33 svg{max-height:18vh}}
+</style><dialog id="modal"></dialog><dialog id="pad"></dialog><script src="skills33.js"></script><script src="story31.js"></script><script src="cues33.js"></script><script src="carnivalvoice.js"></script><script src="record33.js"></script><script src="fair35.js"></script></html>
