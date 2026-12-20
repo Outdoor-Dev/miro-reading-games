@@ -1,4 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#100b22"><title>Think or Else! · Learning adventures for grades 2–5</title><meta name="description" content="Join Cat, Raccoon and Squirrel on interactive learning missions for grades 2–5. Play Area 51 to practice fractions."><link rel="icon" href="mark.svg"><link rel="stylesheet" href="hub.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#100b22"><title>Think or Else! · Learning adventures for grades 2–5</title><meta name="description" content="Join Cat, Raccoon and Squirrel on interactive learning missions for grades 2–5. Play Area 51 to practice fractions."><link rel="icon" href="mark.svg"><link rel="stylesheet" href="hub.css"><style>
+#missions .cards{align-items:start}
+#missions .live{min-width:0}
+#missions .info{width:100%}
+#missions .live .info h3{min-height:2.5em}
+#missions .live .info p{min-height:3.1em;margin:5px 0 10px}
+.skillList{width:100%;border-top:1px solid #514769;margin-top:20px}
+.skillList summary{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:14px 1px 4px;cursor:pointer;color:#76f8ed;font-size:16px;font-weight:850;list-style:none}
+.skillList summary::-webkit-details-marker{display:none}
+.skillList summary:after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px}
+.skillList[open] summary:after{transform:rotate(225deg);margin-top:7px}
+.skillList summary:hover{color:#ddff4d}
+.skillList small{display:block;color:#d3ccea;line-height:1.45;font-size:14px;margin:9px 0 4px}
+.skillList h4{font-size:15px;color:#fff;margin:17px 0 7px}
+.skillList section>div{display:flex;gap:6px;flex-wrap:wrap}
+#missions .skillList a{display:inline-flex;align-items:center;padding:8px 10px;font-size:14px;line-height:1.25;color:#edeaff;background:#302b54;border-radius:10px;border:1px solid #5e5687}
+#missions .skillList a:hover,#missions .skillList a:focus-visible{background:#45397e;border-color:#78fff2;color:white}
+.skillList summary:focus-visible,.skillList a:focus-visible{outline:3px solid #daff46;outline-offset:2px}
+@media(max-width:760px){#missions .live .info h3,#missions .live .info p{min-height:0}#missions .skillList a{min-height:42px}}
+</style>
+</head>
 <body><header><div class="wrap bar">
 <a href="#home" class="brand" aria-label="Think or Else! home"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#dcff43" d="M15 1h16L19 14h11L4 35l8-16H2Z"/></svg>THINK <em>OR</em> <i>ELSE!</i></a>
 <nav id="nav"><a href="#home">Home</a><a href="#missions">Missions</a><a href="#crew">Meet the Crew</a><a href="#about">About</a></nav>
@@ -41,4 +61,33 @@
 <p><b>Tutoring or home practice</b> · Share the link or play side by side. If a player gets stuck, try one hint, then ask, “What could you draw on the scratchpad?”</p>
 <h3>Before takeoff</h3><p>Each grade has 20 core puzzles and four field tasks. Each mission has three sets per grade. Pick a set to match your class and answer guide. Players need a nickname and grade to start. They can meet the crew and hunt for optional ✦ stickers. Each station unlocks a 30-second 3D mini-game. Zap rogue aliens in Area 51 or steer a submarine in Bermuda. Players can also continue the mission right away. Bonus scores stay separate from the teacher record.</p><p>Print or save the certificate and the teacher and parent record before leaving. The record shows first answers, retries and hints. Progress resets when you leave or restart.</p></div></section>
 </main><footer class="wrap"><a href="#home">Think or Else!</a><a href="#about">Meet the creators</a><a href="#teachers">Teacher resources</a></footer>
-<script src="skills33.js"></script><script src="hub33.js?v=33"></script></body></html>
+<script src="skills33.js"></script><script src="hub33.js?v=33"></script><script>
+(()=>{
+ const filterGrade=document.querySelector('#grade')
+ for(const card of document.querySelectorAll('#missions .live')){
+  const play=card.querySelector('a.cta'),base=new URL(play.href),game=base.pathname.split('/').pop().split('.')[0]
+  const panel=document.createElement('details')
+  panel.className='skillList'
+  panel.innerHTML='<summary>Explore Skills</summary><small>Pick a skill to start a mission. Each grade has three rotating question sets.</small>'
+  panel.firstElementChild.setAttribute('aria-label','Explore Skills for '+card.querySelector('h3').textContent)
+  for(let g=2;g<=5;g++){
+   const row=document.createElement('section')
+   row.innerHTML='<h4>Grade '+g+'</h4><div></div>'
+   const skills=game==='egypt'?tracks[g]:options33(game,g)
+   for(const [focus,label] of Object.entries(skills)){
+    const link=document.createElement('a'),url=new URL(base)
+    url.searchParams.set('grade',g)
+    url.searchParams.set('focus',focus)
+    link.href=url.href;link.textContent=label
+    link.setAttribute('aria-label','Grade '+g+' · '+label)
+    row.lastElementChild.append(link)
+   }
+   const sync=()=>row.hidden=!!filterGrade.value&&+filterGrade.value!==g
+   filterGrade.addEventListener('change',sync);sync()
+   panel.append(row)
+  }
+  play.after(panel)
+ }
+})()
+</script>
+</body></html>
