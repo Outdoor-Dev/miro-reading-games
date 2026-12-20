@@ -471,17 +471,42 @@ body.reduce-motion *{animation-duration:0.15s!important;animation-delay:0s!impor
 #spot37 svg{width:min(45vw,43vh);overflow:visible;filter:drop-shadow(0 0 23px #ff4ca0)}
 #spot37 .piece{transition:transform .43s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:center}
 #spot37 .broken .piece{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}
-#stage #sky #device33{animation:none;opacity:1}
-#stage #sky:has(#levers37) #device33{top:44%;height:62%}
-#stage #sky:has(#levers37) #device33 svg{height:100%;min-height:0}
-#levers37{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:9px;padding:6px;border-radius:20px;background:#170e38;border:2px solid #9257e3;box-shadow:0 6px 0 #0e0624;width:min(98%,450px)}
-#levers37 button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:6px 3px;font-size:clamp(12px,1.3vw,17px);font-weight:900;background:#63fff5;color:#23083a;box-shadow:inset 0 -4px #12689370;min-height:43px;border-radius:13px;border:2px solid white}
-#levers37 button+button{background:#ffcd37}
-#levers37 button:is(:hover,:focus-visible){background:#daff36;transform:translateY(-3px)}
-#levers37 svg{width:1.43em;flex:none}
-.pour37{position:absolute;top:5%;width:12px;height:42%;border-radius:20px;box-shadow:inset 3px 0 #fff8,0 0 10px #ff9344;animation:pour37 .68s both;transform-origin:top;pointer-events:none}
-@keyframes pour37{from{scale:1 0}60%{scale:1 1}to{translate:0 40%;opacity:0}}
-@media(max-height:500px){#levers37{padding:2px;gap:4px}#levers37 button{min-height:36px}#levers37 svg{display:none}}
-.reduce-motion .pour37{display:none}
+</style><style>
+@media screen{
+#stage:has(#sky){container-type:size;display:flex;align-items:center;justify-content:flex-end;overflow:hidden;padding:0;isolation:isolate;background:#110829}
+#stage:has(#sky):before{background:var(--bg) center/cover;filter:blur(30px) brightness(.43);inset:-40px}
+#stage:has(#sky) .title{position:absolute;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:4;pointer-events:none;font-size:clamp(12px,1.35vw,17px);padding:6px 12px}
+#stage #sky{position:absolute;top:0;left:50%;translate:-50% 0;flex:none;width:min(100cqw,164cqh);height:min(79cqh,67cqw);min-height:0;isolation:isolate}
+#stage #sky:before{content:'';position:absolute;inset:0;background:var(--bg) center/100% 100% no-repeat;z-index:-1;mask-image:linear-gradient(black 89%,transparent 100%)}
+#stage #sky #explorer{font-size:min(6cqw,4.3cqh);transition:top .5s,left .6s}
+#stage #sky #explorer b{font-size:clamp(10px,1.5cqh,13px)}
+#stage #sky .choicePoint{position:absolute;left:var(--x);width:max-content;max-width:33%;transform:translate(calc(0% - var(--anchor)),-100%);background:#140f28ef;border:2px solid #eaff60;box-shadow:0 0 18px #eaff6077;padding:9px 12px;min-height:40px;line-height:1.13;font-size:clamp(12px,1.5cqw,17px);color:white;animation:none;z-index:6;touch-action:manipulation;text-transform:none}
+#stage #sky .choicePoint:hover,#stage #sky .choicePoint:focus-visible{background:#483575;box-shadow:0 0 24px #eaff60}
+#stage #sky .choicePoint:after{content:'';position:absolute;top:100%;left:var(--anchor);border:7px solid transparent;border-top-color:#eaff60;transform:translateX(-50%);filter:drop-shadow(0 2px 2px #200d32)}
+#stage #sky #fixes{position:absolute;inset:0;pointer-events:none}
+#stage #sky .catch38{position:absolute;top:52%;translate:-50% -50%;width:5%;aspect-ratio:4/5;border-radius:50%;background:radial-gradient(circle at 30% 20%,white,transparent 25%,#29003880);border:2px solid #1b0722}
+#stage #challenge{position:relative;z-index:3;flex:none;max-width:min(96%,760px);width:fit-content;min-width:min(92%,430px);max-height:44cqh;margin:0 auto 1.4cqh;padding:10px 18px}
+#stage:has(.choicePoint) #challenge,#stage #challenge:has(#investigate){max-height:30cqh}
+#stage:has(.choicePoint) #challenge p{margin:3px;color:#a4fff3;font-weight:700}
+#stage:has(.choicePoint) #challenge h2,#stage #challenge:has(#investigate) h2{font-size:clamp(16px,2.5cqh,21px);margin:4px auto}
+#stage #sky #task33{top:58%}
+#stage #sky[data-stop="2"] #task33{top:59%;gap:1.3%;align-items:center}
+#stage #sky[data-stop="2"] #task33 button{width:7%;min-width:34px;min-height:40px;padding:0}
+#stage #sky[data-stop="3"] #task33{top:67%}
+@container (max-aspect-ratio: 1/1){
+#stage #sky{top:7%;width:100%;height:min(50cqh,78cqw)}
+#stage #sky:before{mask-image:linear-gradient(transparent,black 7%,black 90%,transparent)}
+#stage #challenge{margin-bottom:auto;margin-top:min(57cqh,calc(78cqw + 7cqh));max-height:42cqh;max-width:97%;padding:8px}
+#stage #sky .choicePoint{padding:6px;min-height:35px}
+#stage #sky #explorer{font-size:min(5.2cqw,3.5cqh)}
+}
+@media(max-height:510px) and (orientation:landscape){
+#stage #sky{width:52%;height:min(84cqh,38cqw);top:50%;left:26%;translate:-50% -50%}
+#stage:has(#sky) .title{left:26%;top:0;font-size:11px}
+#stage:has(#sky) #challenge{width:46%;max-width:46%;min-width:0;max-height:96%;margin:auto 1% auto auto;padding:8px}
+#stage #sky .choicePoint{font-size:12px;padding:5px;min-height:33px}
+#stage #sky #task33 button{min-width:0;max-width:27%}
+}
+}
 </style>
-<dialog id="modal"></dialog><dialog id="pad"></dialog><script src="skills33.js"></script><script src="story31.js"></script><script src="cues33.js"></script><script src="carnivalvoice.js"></script><script src="record33.js"></script><script src="fair37.js"></script></html>
+<dialog id="modal"></dialog><dialog id="pad"></dialog><script src="skills33.js"></script><script src="story31.js"></script><script src="cues33.js"></script><script src="carnivalvoice.js"></script><script src="record33.js"></script><script src="fair38.js"></script></html>
