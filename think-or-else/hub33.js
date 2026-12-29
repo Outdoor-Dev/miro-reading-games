@@ -1,4 +1,3 @@
-// Think or Else mission rules: Grades 2–5. Three rotating 20-question sets per grade. Match ?grade= and &set= to teacher keys. Give every mission its own gameplay and keep the printable attempt record.
 const $=x=>document.querySelector(x), all=x=>[...document.querySelectorAll(x)];
 function menu(open){$('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
@@ -18,37 +17,69 @@ function filter(){
  const lang=tabs[2].getAttribute('aria-pressed')==='true';
  $('#later').hidden=!lang;$('.cards').hidden=lang;skill.parentElement.hidden=lang;
  all('#missions article').forEach((card,i)=>{card.hidden=skill.selectedIndex>0&&skill.selectedIndex!==i+1;card.querySelector('.grades').textContent=grade.value?'Grade '+grade.value:'Grades 2–5'});
- for(let name of ['carnival','gravity'])$('#'+name).href=name+'.html?v=33'+(grade.value?'&grade='+grade.value:'');
- $('#tomb').href='egypt.html?v=33'+(grade.value?'&grade='+grade.value:'');
- $('#dive').href='bermuda.html?v=33'+(grade.value?'&grade='+grade.value:'');
- $('#launch').href='area51.html?v=33'+(grade.value?'&grade='+grade.value:'')
+ for(const play of all('[data-game]'))play.href=missionURL(play.dataset.game,grade.value)
+}
+const missions={
+ area51:{path:'crash/',sets:['Cosmic','Lunar','Eclipse']},
+ bermuda:{path:'sea/',sets:['Reef','Abyss','Atlantis']}
+}
+function missionURL(game,g,focus,set){
+ const url=new URL(missions[game].path,location.href)
+ if(g)url.searchParams.set('grade',g)
+ if(focus)url.searchParams.set('focus',focus)
+ if(set)url.searchParams.set('set',set)
+ return url.href
+}
+function practice(game,g){
+ if(game==='area51'&&g<4)return {mix:'Fraction adventure'}
+ const choices=options33(game,g)
+ if(game==='bermuda')return choices
+ const {mix,...skills}=choices
+ return {...skills,mix:'Mixed Practice'}
 }
 tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));filter()});
 $('#toMath').onclick=()=>{skill.selectedIndex=0;tabs[1].click()};
 grade.onchange=()=>{if(grade.value){level.value=grade.value;teacher()}filter()};skill.onchange=filter;filter();
-const tracks={
-2:{mix:'Mixed addition & subtraction',add:'Addition within 100',sub:'Subtraction within 100'},
-3:{mix:'Mixed facts',mul:'Multiplication',div:'Division',...Object.fromEntries(Array.from({length:11},(_,n)=>['x'+n,'Multiply by '+n]))},
-4:{mix:'Mixed operations',mul:'Multi-digit multiplication',div:'Division by one digit'},
-5:{mix:'Mixed operations',mul:'Multi-digit multiplication',div:'Two-digit divisors',order:'Order of operations'}}
 
-$('#target').onchange=teacher
-function teacher(){
- const t=$('#target'),egy=$('#game').value==='egypt'
- $('#targetLabel').hidden=false;$('#targetLabel').style.display='block'
- const group=$('#game').value+level.value
- if(t.dataset.g!==group){t.dataset.g=group;t.innerHTML=Object.entries(egy?tracks[level.value]:options33($('#game').value,+level.value)).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}
-
- $('#message').textContent='';$('#manual').hidden=true;
- const game=$('#game').value;$('#setLabel').hidden=false;$('#setLabel').style.display='block';
- $('#goal').textContent=(t.value==='mix'&&!egy?Object.values(options33(game,+level.value)).slice(1).join(' · '):t.selectedOptions[0].textContent)+' · 20 questions'
- $('#manual').value=new URL(game+'.html?v=33&grade='+level.value+'&set='+$('#teacherSet').value+'&focus='+t.value,location.href).href;
- $('#guide').href=$('#manual').value+'&guide=yes'
+for(const card of all('#missions .live')){
+ const play=card.querySelector('a.cta'),game=play.dataset.game
+ card.querySelector('.cover').onclick=()=>play.click()
+ const panel=document.createElement('details')
+ panel.className='skillList'
+ panel.innerHTML='<summary>Explore Skills</summary><small>Choose a skill, then pick a question set at check-in. Options include '+missions[game].sets.join(', ')+'.</small>'
+ panel.firstElementChild.setAttribute('aria-label','Explore Skills for '+card.querySelector('h3').textContent)
+ for(let g=2;g<=5;g++){
+  const row=document.createElement('section')
+  row.innerHTML='<h4>Grade '+g+'</h4><div></div>'
+  for(const [focus,label] of Object.entries(practice(game,g))){
+   const link=document.createElement('a')
+   link.href=missionURL(game,g,focus);link.textContent=label
+   link.setAttribute('aria-label','Grade '+g+' · '+label)
+   row.lastElementChild.append(link)
+  }
+  const sync=()=>row.hidden=!!grade.value&&+grade.value!==g
+  grade.addEventListener('change',sync);sync()
+  panel.append(row)
+ }
+ play.after(panel)
 }
-all('article.live').forEach(card=>card.querySelector('.cover').onclick=()=>card.querySelector('a').click());
-$('#teacherSet').onchange=teacher;$('#game').onchange=teacher;level.onchange=teacher;teacher();
+
+const game=$('#game'),target=$('#target'),set=$('#teacherSet'),field=$('#manual'),message=$('#message')
+function teacher(){
+ const key=game.value+level.value
+ if(target.dataset.group!==key){
+  target.dataset.group=key
+  target.replaceChildren(...Object.entries(practice(game.value,+level.value)).map(([k,v])=>new Option(v,k)))
+ }
+ if(set.dataset.game!==game.value){
+  set.dataset.game=game.value
+  set.replaceChildren(...missions[game.value].sets.map((name,i)=>new Option(name+' (Set '+'ABC'[i]+')',i+1)))
+ }
+ message.textContent='';field.hidden=true
+ field.value=missionURL(game.value,level.value,target.value,set.value)
+}
+set.onchange=target.onchange=game.onchange=level.onchange=teacher;teacher()
 $('#copy').onclick=async()=>{
- const field=$('#manual');
- try{await navigator.clipboard.writeText(field.value);$('#message').textContent='Grade '+level.value+' · Set '+'ABC'[+$('#teacherSet').value-1]+' game link copied.'}
- catch{field.hidden=false;field.select();$('#message').textContent='Select and copy the game link above.'}
+ try{await navigator.clipboard.writeText(field.value);message.textContent='Grade '+level.value+' · '+set.selectedOptions[0].textContent+' link copied.'}
+ catch{field.hidden=false;field.select();message.textContent='Select and copy the game link above.'}
 }

@@ -1,0 +1,19 @@
+The original art and theme come from Think or Else.
+All three active voices, including greetings and lessons, use locally
+synthesized Kokoro-82M speech with speed and pitch adjustments.
+https://huggingface.co/hexgrad/Kokoro-82M
+Approved style mixes, in each case 81 to 19
+Cat — af_heart and af_sky
+Raccoon — am_puck and am_michael
+Squirrel — af_bella and af_jessica
+
+Legacy speech retained in the source folder is excluded from this build.
+Those legacy lines were generated from the game scripts with Piper and en_US-libritts_r-medium, speaker indices
+12, 2 and 46, with speed and pitch edits and mono MP3 encoding.
+Model and training details by the Piper project
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium
+LibriTTS-R by Heiga Zen and collaborators, restored from LibriTTS
+https://www.openslr.org/141/ • Creative Commons Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+The training model and build dependencies are not shipped in the playable game.
+No endorsement by any reader or model author is implied.

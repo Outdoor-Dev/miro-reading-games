@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Bermuda Triangle • Lost at Sea | Think or Else!</title>
+<link rel="icon" href="../actor0.webp">
+<link rel="stylesheet" href="../crash/style.css">
+<link rel="stylesheet" href="../crash/control/dashboard.css">
+<link rel="stylesheet" href="sea.css">
+<script src="../skills33.js?v=96aa20d" defer></script>
+<script src="../record33.js?v=96aa20d" defer></script>
+<script type="module" src="main.js"></script>
+<script defer src="../check-in.js?v=preview1"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z M16 8q4 4 0 8 M19 5q7 7 0 14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="write" viewBox="0 0 24 24"><g stroke="#18113c" stroke-width="1.2" stroke-linejoin="round"><rect x="2" y="3" width="16" height="19" rx="2" fill="#fffde6"/><path d="M6 1v4m4-4v4m4-4v4" stroke="#75fff4" stroke-width="2"/><path d="M5 9h9M5 12h6M5 15h4" stroke="#4286ac"/><path fill="#ffcc32" d="M10 16 20 6l3 3-10 10-5 2Z"/><path fill="#ff4ea6" d="m18 8 3-3 3 3-3 3z"/></g></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-14 7 7-7 7" stroke-width="3"/></symbol>
+</svg>
+<canvas id="game" hidden aria-label="First-person underwater adventure"></canvas>
+<section id="home">
+<div class="brand"><b>THINK</b> <i>OR</i> <b>ELSE!</b></div>
+<div id="art">
+<div id="headline"><small>✦ &nbsp; SECRET MISSIONS &nbsp; ✦</small><h1>BERMUDA<br>TRIANGLE</h1><strong>LOST AT SEA</strong></div>
+<div id="heroes"><img src="../actor1.webp" alt=""><img src="../actor2.webp" alt=""><img src="../actor0.webp" alt=""></div>
+</div>
+<form id="enroll" autocomplete="off">
+<div class="eyebrow"><i></i> BERMUDA &nbsp; / &nbsp; FIELD TERMINAL <span class="bars"></span></div>
+<h2>Recruit Check-In<span>.</span></h2>
+<label for="agent">Agent name</label><input id="agent" maxlength="22" placeholder="Enter a nickname" required pattern=".*\S.*" spellcheck="false">
+<label>Training level</label><div class="row" id="grades" role="group" aria-label="Training level"></div>
+<div class="topic"><small>TOPIC</small> Numbers &amp; money</div><label class="skillRow">Skill<select id="skill" aria-label="Math skill" disabled><option value="">Choose a grade first</option></select></label>
+<fieldset id="sets"><legend>Question Sets</legend><div class="setNote">Same skills, different questions. Pick any one.</div><div class="row">
+<label><input type="radio" name="edition" value="0" required><span>Reef <bdi>(Set A)</bdi></span></label>
+<label><input type="radio" name="edition" value="1"><span>Abyss <bdi>(Set B)</bdi></span></label>
+<label><input type="radio" name="edition" value="2"><span>Atlantis <bdi>(Set C)</bdi></span></label>
+</div></fieldset>
+<label>Choose your crew companion</label><div class="row" id="cast" role="group" aria-label="Choose your crew companion"></div>
+<div id="quote">Pick a buddy to join your mission.</div>
+<button type="submit" id="launch">Launch mission <svg><use href="#arrow"/></svg></button>
+<div id="notice" role="alert"></div>
+</form>
+<footer>Teacher-created. Kid-inspired. Imagination-powered.</footer>
+</section>
+<section hidden id="movie"><video playsinline preload="none" src="../dive.mp4"></video>
+<div hidden id="crash"><img src="../actor4.webp" alt=""><strong>Mayday! Three boats are missing!</strong></div>
+<button id="skip">Skip intro <svg><use href="#arrow"/></svg></button></section>
+<nav><button id="sound" aria-label="Toggle sound" title="Sound • M"><svg><use href="#volume"/></svg></button><button id="fullscreen" aria-label="Fullscreen" title="Fullscreen • F"><svg><use href="#expand"/></svg></button><button id="pause" hidden aria-label="Pause" title="Pause • Esc"><svg><use href="#pauseIcon"/></svg></button></nav>
+<section hidden id="hud">
+<div id="guide" hidden><em hidden id="signal"></em><small></small><div></div><strong></strong><b></b><span></span><output></output><aside id="lesson" hidden></aside></div>
+<div id="cargo" hidden></div>
+
+<button id="beam" hidden aria-label="Toggle dive light" aria-pressed="false"><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m3 20 10-10-1-4 10 10-4-1-10 10zM17 6l3-5m0 8 6-6m-3 10 5-3"/></svg><span>Light</span></button>
+<div id="mission"><small id="layer"></small><small id="step"></small><b id="goal"></b><div id="track"></div></div>
+<div id="way"><b>▼</b><span></span></div>
+<div id="reticle"></div>
+<div id="hazard" role="status" hidden></div>
+<div id="demonstration" hidden></div>
+<dialog id="announce" aria-labelledby="starTitle">
+<button id="demoStar" aria-label="Try collecting a star"><em>✦</em></button>
+<h2 id="starTitle">Six secret stars!</h2>
+<p id="secretTip"></p>
+<div id="starBuddy"><img alt=""><b>First reward • Reef fins</b></div>
+<button id="repeatStar">↻ Replay</button>
+<button id="gotStar" class="primary" autofocus>Find the green sonar →</button></dialog>
+<div id="transmission" hidden><small></small><b></b></div>
+<section id="instrument" hidden></section><div id="gag" hidden></div>
+<div id="toast" role="status" hidden></div>
+<div id="prompt"></div>
+<div id="thumbs"><div id="stick" role="group" aria-label="Move. Slide up to walk forward."><i></i></div><div id="actions"><button id="sink" hidden type="button">↓ Down</button><button id="jump" type="button">Jump</button><button id="use" type="button">Use</button></div></div>
+<div id="comms"><div class="hero"><i></i><img alt=""></div><div><small></small><span aria-live="polite"></span><button id="repeat" aria-label="Replay this instruction" title="Replay this instruction"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/><path d="M10 10v6l5-3Z" fill="currentColor"/></svg></button></div></div>
+<div id="tally"><svg viewBox="0 0 24 24"><path fill="#44faff" d="M14 1 2 14h8l-1 9 13-14h-9z"/></svg><span id="points"></span><svg viewBox="0 0 24 24"><path fill="#ffca26" stroke="#fff9a3" d="M12 1 15 9 23 12 15 15 12 23 9 15 1 12 9 9Z"/></svg><b id="finds"></b></div>
+<div id="tools"><button id="controls" aria-label="Controls" title="Controls"><svg viewBox="0 0 24 24" fill="#603893" stroke="currentColor" stroke-width="1.8"><path d="M3 8Q4 4 9 6h6q5-2 6 2l2 10q-1 4-6-2H7q-5 6-6 2Z"/><path d="M5 11h6m-3-3v6"/><circle fill="#ff498d" stroke="#fff" cx="17" cy="10" r="1.2"/><circle fill="gold" stroke="gold" cx="15" cy="13" r=".9"/></svg></button><button id="leave" hidden>Back <kbd>Q</kbd></button><button id="hint" hidden aria-label="Hint"><svg viewBox="0 0 24 24" fill="#ffaf20" stroke="currentColor" stroke-width="2"><path d="M9 17C8 13 5 14 5 9a7 7 0 1 1 14 0c0 5-3 4-4 8zM9 21h6"/></svg>Hint <kbd>H</kbd></button><button id="padBtn" title="Scratchpad" aria-label="Scratchpad"><svg><use href="#write"/></svg> Scratchpad <kbd>P</kbd></button><button id="large" hidden>Enlarge</button><button id="avatar" aria-label="Character viewer and mission gear" title="Character and gear • B"><img alt=""></button></div>
+<div id="flash"></div><div id="keys">WASD &nbsp; Walk &nbsp; · &nbsp; Drag or arrows &nbsp; Look &nbsp; · &nbsp; E &nbsp; Use</div>
+</section>
+<aside id="pad" hidden><header><h3>Scratchpad</h3><button id="expandPad" aria-pressed="false">Expand</button><button id="close" aria-label="Close scratchpad">×</button></header><div class="penTools"><button aria-pressed="true">Pen</button><button>Erase</button><button>Undo</button><button>Clear</button></div><canvas width="900" height="720" aria-label="Draw your work"></canvas><textarea rows="2" placeholder="Or type your work here…" aria-label="Type your work"></textarea></aside>
+<div id="outro" hidden><b></b><button id="skipEnd">Skip ending</button></div>
+<section id="shade" hidden><article></article></section>
+<dialog id="rotate"><div aria-hidden="true">↻</div><h2>Turn your screen sideways</h2><p>You'll have more room to move and see your equipment.</p><button class="primary" id="rotateFull">Full screen</button><button id="portrait">Continue upright</button></dialog>
+<noscript>This adventure needs JavaScript and WebGL 2.</noscript>
+</body></html>

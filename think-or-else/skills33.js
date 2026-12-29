@@ -9,22 +9,25 @@ function options33(game,g){
  let entries=(library33[game]?.[g-2]||[]).map(k=>[k,g>=4&&k==='larger'?'Comparing decimals':g>=4&&k==='order'?'Ordering decimals':g===4&&k==='read'?'Tenths and hundredths':labels33[k]])
  return {mix:'Mixed practice',...Object.fromEntries(entries)}
 }
-function make33(game,g,s,k){
+function make33(game,g,s,k,length=20){
  const pool=library33[game][g-2]
- return Array.from({length:20},(_,i)=>{
+ return Array.from({length},(_,i)=>{
  let n=(i*7+s*23)%60,t=k==='mix'?pool[(i+s)%pool.length]:k,
  a=2+n%7,b=3+Math.floor(n/7),p,v,d,h,m=null,r,wrong,unit='',code
  const F=(x,y)=>x+'/'+y,usd=x=>'$'+(x/100).toFixed(2),pair=(x,y)=>'('+x+', '+y+')'
  if(['parts','model','line','equiv','compare','plus','minus','times','divide','mixed'].includes(t)){
- d=g===2?2+n%3:[3,4,6,8,10,12][n%6];a=1+Math.floor(n/(g===2?3:6))%(d-1)
+ d=g===2?2+n%3:g===3?[3,4,6,8][(i+s)%4]:[3,4,6,8,10,12][n%6];a=1+Math.floor(n/(g===2?3:6))%(d-1)
  let x=F(a,d),bright=i%2===0
  if(t==='parts'||t==='model'||t==='line'){
  m=t==='line'?{kind:'numberline',n:d,at:a}:{kind:(i+s)%2?'bar':'circle',n:d,shaded:a}
  if(t==='parts'){code=43;let mode=(Math.floor(i/3)+s)%3;p=['How many equal parts in all?','How many parts are lit?','How many parts are dark?'][mode];v=[d,a,d-a][mode];h=['Count only the parts the question asks for.','A panel with 2 lit and 1 dark has 3 parts in all.',mode?'Touch each matching section once.':'Count lit and dark parts together.']}
  else{code=t==='line'?47:44;let z=t==='line'||bright?a:d-a;p=t==='line'?'Which fraction marks the dot?':'What fraction of the panel is '+(bright?'lit':'dark')+'?';v=F(z,d);wrong=[F(z-1,d),F(z+1,d)];h=['The bottom number counts all equal intervals or pieces.','3 out of 5 equal parts means 3/5.',t==='line'?'Count jumps from zero to the dot.':'Count the requested pieces for the top number.']}
  }else if(t==='equiv'){
- code=45;let f=2+n%3;p='Which fraction equals '+x+'?';v=F(a*f,d*f);wrong=[F(a*f-1,d*f),F(a*f+1,d*f)];h=['Scale both numbers by the same factor.','1/2 = 2/4 because both numbers doubled.','Multiply the top and bottom by '+f+'.']
+ d=(g===3?[2,3,4]:[2,3,4,5,6])[(i+s)%(g===3?3:5)]
+ a=1+Math.floor((i+2*s)/3)%(d-1);x=F(a,d)
+ code=45;let f=g===4&&d===2?3:2;p='Which fraction equals '+x+'?';v=F(a*f,d*f);wrong=[F(a*f-1,d*f),F(a*f+1,d*f)];h=['Scale both numbers by the same factor.','1/2 = 2/4 because both numbers doubled.','Multiply the top and bottom by '+f+'.']
  }else if(t==='compare'){
+ if(g===4){d=[2,3,4,5,6][(i+s)%5];a=d===2?1:1+Math.floor(n/5)%(d-1);x=F(a,d)}
  code=46;let y=g===3?F(a+1,d):F(2*a+(n%2?1:-1),2*d),big=(i+s)%2===0
  p='Which is '+(big?'larger':'smaller')+'?';v=big===(g===3||n%2===1)?y:x;wrong=[v===y?x:y,'Equal'];p+=' '+x+' or '+y
  h=['Compare equal-sized parts.','3/8 is more than 2/8 because 3 is greater than 2.',g===3?'Compare the top numbers.':'Double both numbers in the first fraction before comparing.']
@@ -34,13 +37,14 @@ function make33(game,g,s,k){
  }else if(t==='times'||t==='divide'){
  let f=2+n%6
  if(t==='times'){code=50;p=x+' × '+F(2,f+1)+' = ?';v=F(2*a,d*(f+1));wrong=[F(a,d*(f+1)),F(2*a+1,d*(f+1))];h=['Multiply tops together and bottoms together.','1/2 × 2/3 = 2/6.','Start with '+a+' × 2 on top.']}
- else{code=51;if(i%2){p=F(1,d)+' ÷ '+b+' = ?';v=F(1,d*b);wrong=[F(1,d*b+1),F(1,d*b-1)]}else{p=b+' ÷ '+F(1,d)+' = ?';v=b*d}
+ else{code=51;if(i>=17)b=3+(i+s)%6;if(i%2){p=F(1,d)+' ÷ '+b+' = ?';v=F(1,d*b);wrong=[F(1,d*b+1),F(1,d*b-1)]}else{p=b+' ÷ '+F(1,d)+' = ?';v=b*d}
  h=['Think about the size of each group.','2 ÷ 1/3 means 6 thirds. Splitting 1/3 in two gives 1/6.',i%2?'Split the unit into even tinier parts. Multiply the denominator by '+b+'.':'Each whole contains '+d+' pieces. Count all the pieces.']}
  }else{
- let add=t==='plus',mul=g===5?2:1,num=g===5?(add?1:a):add?1:1,den=d*mul
+ if(g===5&&i%3===2){d=[2,3,4][(i+s+Math.floor(i/3))%3];a=1+Math.floor(n/4)%(d-1);x=F(a,d)}
+ let add=t==='plus',mul=g===5?(i%3===2?3:2):1,num=g===5?(add?1:a):add?1:1,den=d*mul
  code=add?48:49;p=(add?x:F(a+1,d))+(add?' + ':' − ')+F(num,den)+' = ?'
  let z=(a+(add?0:1))*mul+(add?num:-num);v=F(z,den);wrong=[F(z-1,den),F(z+1,den)]
- h=['Use equal denominators before combining fractions.',g===5?'1/3 becomes 2/6 when both numbers double.':'2/5 + 1/5 = 3/5. The size of each piece stays the same.',(g===5?'Double the first numerator and denominator. ':'')+(add?'Add':'Subtract')+' the numerators and keep '+den+' below.']
+ h=['Use equal denominators before combining fractions.',g===5?'1/3 becomes 2/6 when both numbers double.':'2/5 + 1/5 = 3/5. The size of each piece stays the same.',(g===5?'Multiply both numbers in the first fraction by '+mul+'. ':'')+(add?'Add':'Subtract')+' the numerators and keep '+den+' below.']
  }
  }else if(['place','build','read','larger','order','round','calc'].includes(t)){
  let z=123+(n*137)%860,places=g===5?3:g===4?2:0,base=10**places,fmt=u=>(u/base).toFixed(places)
