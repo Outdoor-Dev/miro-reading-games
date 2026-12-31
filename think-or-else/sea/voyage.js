@@ -171,6 +171,7 @@ export function view(canvas,mobile,crew=0,gear){
   illuminate?.(light)
   a.update(time,dt);renderer.render(scene,cam)
   v.copy(target(i));v.y+=i===6?0:1.16;v.project(cam)
+  if(v.z>1)v.x=sin(Math.atan2(target(i).x-pos.x,pos.z-target(i).z)+yaw)>=0?1:-1
   return v
  }
  function launch(s,fx){
@@ -183,5 +184,5 @@ export function view(canvas,mobile,crew=0,gear){
   time+=dt;a.update(time,dt);renderer.render(scene,cam)
   return status
  }
- return {launch,race,get crossed(){return passed},get elevation(){return pos.y},offset:i=>target(i).y-pos.y,enter,resize,jump,look,face,near,draw,preview:(i,n)=>{nodes[i].dial=n}}
+ return {launch,race,viewpoint:()=>({x:pos.x,z:pos.z,yaw,pitch}),get crossed(){return passed},get elevation(){return pos.y},offset:i=>target(i).y-pos.y,enter,resize,jump,look,face,near,draw,preview:(i,n)=>{nodes[i].dial=n}}
 }

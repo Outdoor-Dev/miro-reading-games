@@ -1,3 +1,4 @@
+import {firstSteps} from '../first-steps.js'
 import {toolCues} from '../crash/toolCues.js'
 import {editions,showEquipment} from './franchise.js'
 const setTitles=editions(['Cosmic','Lunar','Eclipse'])
@@ -236,6 +237,11 @@ function guideWalk(arrived=false){
    near===3?'':list[1]||(tutorial===0?(mobile?'Left stick to move  •  Drag right side to look':'W walks  •  Drag to look'):'')
  // Keep proximity prompts visual. A hidden star must never replace the
  // current route or math prompt in the replay queue.
+ if(mobile&&site<3){
+   const label=['solar array','battery','power relay'][site]
+   $('#guide strong').textContent=world.info().fetching?'Collect the spare cells':(near>=0?'Use the ':'Find the ')+label
+   $('#guide span').textContent=''
+ }
  const goal=list[0]
  if(goal===radio.objective[0])return
  if(radio.hasQuestion(state))radio.phase([goal],[])
@@ -440,6 +446,7 @@ id('enroll').onsubmit=e=>{
       return Math.min(1,state.v/range)
     },
     focus,command,proximity,ping,clue,route,bonus,rushEvent,
+    steps(dt,near){if(movementDemo.active&&current())movementDemo.update(dt,world.viewpoint(),near)},
     approach:()=>radio.set([arrivals[crew]]),pickup,routeHelp:()=>radio.replay(),way:id('way'),prompt:id('prompt'),collect,collectSpare,sound:fx,unlock,enter,
     help:()=>toast(world.info().site===3?('Follow the beeps to the beacon.'):mobile?field.touch:field.travel,1800)
  })}catch(err){console.error(err);id('notice').textContent='3D could not start. Use a browser with WebGL 2 and hardware acceleration.';return}
@@ -481,10 +488,13 @@ function play(opening=false){
  }
  orientation()
 }
+const lessonKey=()=>('firstSteps.v2.'+JSON.stringify([pilot.toLowerCase(),mobile]))
+const movementDemo=firstSteps({hud,get mobile(){return mobile},name:()=>names[crew],target:'solar array',remember:()=>save(lessonKey(),'done')})
 function beginSearch(){
  if(!id('announce').open)return
  id('announce').close();introduction=false;hud.classList.remove('onboarding')
  winSound();world.loop(true);guideWalk()
+ if(!get(lessonKey()))movementDemo.start(world.viewpoint())
 }
 id('demoStar').onclick=()=>{
  if(id('demoStar').classList.contains('caught'))return
@@ -526,6 +536,7 @@ function showReading(){
  $('#guide output').textContent=value?'Your setting   '+value:''
 }
 function focus(i){
+ if(i>=0)movementDemo.stop(true)
  if(i>=0)comic.restore(state)
  if(i<0&&state.gag!=null)comic.stop()
  if(world.info().inBase||world.info().inLab||world.info().inShip){facilityFocus(i);return}
@@ -1024,12 +1035,12 @@ function enter(destination){
    award('action','defense');award('adventure','area51')
    hud.hidden=id('pause').hidden=true;id('outro').hidden=false
    const line='You fixed my ship! I owe you one, Earthling!'
-   $('#outro b').textContent='PILOT   /   '+line
+   id('pilotName').hidden=false;$('#outro b').textContent=line
    radio.set([line]);fx('power');return
  }
  if(destination==='liftoff'){
    const line=['A flawless launch. Obviously, I supervised.','We made it! Who packed my tail in the airlock?','Next stop, the Milky Way! Bring snacks!'][crew]
-   $('#outro b').textContent=names[crew]+'   /   '+line;radio.set([line]);return
+   id('pilotName').hidden=true;$('#outro b').textContent=names[crew]+'   /   '+line;radio.set([line]);return
  }
  if(destination==='complete'){
    finishedAt??=Date.now()
@@ -1052,6 +1063,7 @@ function closeMenu(){
  if(scene==='play'&&pad.hidden)world.loop(true)
 }
 function exit(){
+ movementDemo.stop()
  displayStage.stop();comic.stop();world.stop();scene='home';menu='';shade.hidden=game.hidden=hud.hidden=id('pause').hidden=pad.hidden=true
  home.hidden=false;radio.clear();musicTrack?.stop();clearTimeout(reaction)
  choose();if(mobile)try{screen.orientation?.unlock?.()}catch{}
@@ -1104,6 +1116,8 @@ function openMenu(which='pause'){
      if(study)keys.push(['H','Hint'],['P','Scratchpad'],['Q','Back'])
      add('div','','keyGrid').innerHTML=keys.map(([k,v])=>'<span><kbd>'+k+'</kbd> '+v+'</span>').join('')
    }
+   if(study&&!inShip&&!inLab&&!inBase&&!world.info().site&&world.info().focus<0)
+     button('Try moving again',()=>{closeMenu();movementDemo.start(world.viewpoint())})
    if(inDefense)add('p','Dodge red. Fire on gold. For the wave, jump or step beyond the blue lines.')
    if(inShip)add('p','In low gravity, walk and jump toward the raised blue dial. Restore gravity to open the bridge.')
    if(inCrater)add('p','Pulse knocks out nearby bots. Jump onto the striped platforms. The cells hold the code.')

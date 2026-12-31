@@ -414,8 +414,8 @@ export function createWorld(canvas,gui){
      }
      gui.way.hidden=finished||near!==-1||site===3&&assistance<3
      gui.way.firstElementChild.hidden=edge||site<3
-     gui.way.style.left=(edge?(right?93:7):50+p.x*50)+'%'
-     gui.way.style.top=clamp(delta<0?50:50-p.y*50,21,71)+'%'
+     gui.way.style.left=clamp(edge?(right?93:7):50+p.x*50,gui.mobile()?22:7,gui.mobile()?78:93)+'%'
+     gui.way.style.top=clamp(delta<0?50:50-p.y*50,gui.mobile()?34:21,gui.mobile()?63:71)+'%'
      gui.way.lastElementChild.textContent=(edge?(right?'→ ':'← '):'')+name+' · '+Math.ceil(dist)+' m'
      if(!gui.mobile()&&near!==-1)tip='Click or E   •   '+(near===5?'Grab spare cells':site===3?'Activate beacon':'Use '+name.toLowerCase())
    }else{
@@ -515,7 +515,7 @@ export function createWorld(canvas,gui){
      draw(scene,cam,low)
      return
    }
-   view();guide();animate(time,site);events(dt,time,site,fetching,count,opened,focus,eyes);machines.forEach(m=>m.animate(dt))
+   view();guide();gui.steps?.(dt,near===0);animate(time,site);events(dt,time,site,fetching,count,opened,focus,eyes);machines.forEach(m=>m.animate(dt))
    beaconGlow.visible=site===3;gem.visible=site===3&&!opened;gem.position.y=1.32+Math.sin(time*3)*.125;gem.rotation.y=time*1.5
    star.visible=!found;star.rotation.y=time*1.76;star.position.y=1.32+Math.sin(time*2)*.112
    shake=Math.max(0,shake-dt)
@@ -664,7 +664,7 @@ export function createWorld(canvas,gui){
    }
    approach();frameId=requestAnimationFrame(renderFlight)
  }
- return {key,info,resize,jump,land,finishFilm,
+ return {key,info,viewpoint:()=>({x:player.x,z:player.z,yaw,pitch}),resize,jump,land,finishFilm,
    board(digits){
      if(extra?.kind!=='crater'||extra.bag.size!==3||digits!==extra.code.replaceAll(' ',''))return false
      extra.unlocked=true;code=extra.code;gui.sound('hatch');gui.enter('board');return true

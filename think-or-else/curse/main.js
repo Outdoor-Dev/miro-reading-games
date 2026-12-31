@@ -128,8 +128,8 @@ function cinema(end){
  },{musicIntro,radio,mix})
  orientation()
 }
-const lessonKey=()=>('firstSteps.v1.'+JSON.stringify([player.toLowerCase(),mobile]))
-const lesson=firstSteps({hud,mobile,radio,say,remember:()=>save(lessonKey(),'done'),
+const lessonKey=()=>('firstSteps.v2.'+JSON.stringify([player.toLowerCase(),mobile]))
+const lesson=firstSteps({hud,mobile,name:()=>names[crew],radio,say,remember:()=>save(lessonKey(),'done'),
  arrival:()=>say(chapters[s].arrival,null,null,{after:radio.currentLine})})
 function introduceStar(){
  if(get('starIntro')||locker.items().some(item=>item.owned))return startDive()
@@ -222,7 +222,7 @@ function enter(level){
 function objective(){
  const label=site().labels[i]||paths[s]
  id('step').textContent=titles[s]+'   /   '+i+' of 6'
- id('goal').textContent=i===6?(s===3?'Go to the Scarab in the center':'Walk through the '+label.toLowerCase()):site().goal+' · '+label
+ id('goal').textContent=i===6?(s===3?'Go to the Scarab in the center':'Walk through the '+label.toLowerCase()):(mobile?'Find the '+label:site().goal+' · '+label)
  id('track').innerHTML=Array.from({length:6},(_,j)=>'<i class="'+(j<i?'on':'')+'"></i>').join('')
  $('#way span').textContent=label
 }

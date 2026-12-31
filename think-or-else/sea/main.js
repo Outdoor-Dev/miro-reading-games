@@ -1,3 +1,4 @@
+import {firstSteps} from '../first-steps.js'
 import {practice as ideas} from './practice.js'
 import {toolCues} from '../crash/toolCues.js'
 import {editions,showEquipment} from '../crash/franchise.js'
@@ -149,9 +150,12 @@ function introduceStar(){
  tone(1040,.28)
  radio.set([starLine])
 }
+const lessonKey=()=>('firstSteps.v2.'+JSON.stringify([player.toLowerCase(),mobile]))
+const lesson=firstSteps({hud,get mobile(){return mobile},name:()=>names[crew],target:'sonar',remember:()=>save(lessonKey(),'done')})
 function startDive(){
  if(id('announce').open)id('announce').close()
  save('starIntro','seen');halt();last=performance.now()
+ if(!get(lessonKey()))lesson.start(world.viewpoint())
  say(chapters[0].arrival,null,orientationCues[0][Number(mobile)])
 }
 id('announce').oncancel=e=>{e.preventDefault();startDive()}
@@ -169,13 +173,23 @@ function headline(kicker,text,seconds=2.3){
  el.firstElementChild.textContent=kicker;el.lastElementChild.textContent=text
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate([{opacity:0,scale:'.91'},{opacity:1,scale:'1'}],{duration:230})
 }
-let timer
+let timer,captionTimer
 function toast(line,ms=2050){
  const t=id('toast');clearTimeout(timer);t.textContent=line;t.hidden=false
  timer=setTimeout(()=>t.hidden=true,ms)
 }
+function shortenRadio(line){
+ const fold=()=>{
+  if(lesson.active||radio.busy||!live())captionTimer=setTimeout(fold,500)
+  else hud.classList.add('radioSmall')
+ }
+ captionTimer=setTimeout(fold,Math.max(4100,line.length*74))
+}
 function say(line,q,direction,options){
  const j=q?2:crew
+ clearTimeout(captionTimer)
+ hud.classList.remove('radioSmall')
+ if(!q)shortenRadio(line+(direction||""))
  id('comms').classList.toggle('compact',!!q)
  id('comms').classList.toggle('mathGuide',!!q)
  $('#comms small').textContent=names[j]+(q?'  /  Math guide':'  /  Comms')
@@ -200,6 +214,7 @@ function collect(key){
  for(let n=0;n<5;n++)tone(512+n*125,.32,.063,n*.085)
 }
 function enter(level){
+ lesson.stop()
  id('demonstration').classList.remove('vector')
  hud.classList.remove('racing');id('jump').hidden=false;id('use').hidden=false;id('demonstration').hidden=true;id('prompt').textContent='';touch.prompt('');halt();s=level;i=0;action=null;world.enter(s,recovered);ping()
  diveTime=0;discovery=false
@@ -219,7 +234,7 @@ function enter(level){
 function objective(){
  const label=site().labels[i]||['Dive lock','Reef arch','Salvage bay','Time loop'][s]
  id('step').textContent=titles[s]+'   /   '+i+' of 6'
- id('goal').textContent=i===6?(s?'Swim':'Walk')+' through the '+label.toLowerCase():site().goal+' · '+label
+ id('goal').textContent=i===6?(s?'Swim':'Walk')+' through the '+label.toLowerCase():(s?'Swim to ':'Find the ')+label
  id('track').innerHTML=Array.from({length:6},(_,j)=>'<i class="'+(j<i?'on':'')+'"></i>').join('')
  $('#way span').textContent=label
 }
@@ -231,7 +246,7 @@ function interact(){
  if(!world.near(i))return toast(s?'Swim closer to the lit station.':'Walk closer to the lit station.')
 
  id("toast").hidden=true
- halt();const q=current()
+ lesson.stop(true);halt();const q=current()
  if(q.guidance==null){q.guidance=!mastered.get(q.concept);q.guidedBeforeFirst=q.guidance}
  working=true;hud.classList.add('working');id('prompt').textContent=''
  for(const key of ['leave','hint','guide','instrument'])id(key).hidden=false
@@ -277,6 +292,7 @@ async function submit(v){
 id('gotStar').onclick=startDive
 id('repeat').onclick=()=>{
  if(!live())return
+ if(!working){clearTimeout(captionTimer);hud.classList.remove('radioSmall');shortenRadio($('#comms span').textContent)}
  radio.replay(true)
  if(working)$('#guide strong').animate([{color:'#ffda4e'},{color:'#fffbe8'}],{duration:1050})
 }
@@ -304,6 +320,7 @@ id('close').onclick=()=>{pad.hidden=true;radio.resume()}
 id('controls').onclick=id('pause').onclick=()=>{
  if(!live())return
  modal(action?events[s]:titles[s],action?.help||(s>1?(mobile?'Tap Light to switch your beam on or off. ':'L switches the light on or off. '):'')+(s?(mobile?'Drag to aim. Swim with the stick. Hold ↑ Up or ↓ Down. Follow the lit path.':'Swim with WASD. Hold Space to rise or C to dive. Drag to look. E uses equipment.'):mobile?'Left stick to move. Drag to look. Move up close, then tap Use.':'W A S D to move. Drag or arrows to look. E uses equipment. Space jumps. H opens hints. P opens your scratchpad.'))
+ if(!working&&!s&&!i&&!action)button(page,'Try moving again',()=>{back();lesson.start(world.viewpoint())})
  button(page,'Resume',back,true);button(page,'Exit mission',()=>{modal('Leave this dive?','Your score for this run will end. Unlocked gear stays in your locker.');button(page,'Keep diving',back,true);button(page,'Exit',()=>location.reload())})
 }
 let drag=null
@@ -396,13 +413,17 @@ function frame(now){
  }
  if(working)return
  const ready=world.near(i),label='Use'
+ if(lesson.active)lesson.update(dt,world.viewpoint(),ready)
  const dy=world.offset(i)
  $('#way span').textContent=(site().labels[i]||'Swim through')+(s&&Math.abs(dy)>1.6?(dy>0?' ↑':' ↓'):'')
  if(i===6&&!s)$('#way span').textContent='Walk through'
  touch.prompt(ready?label:'')
  id('prompt').textContent=ready&&!mobile?'E   /   '+(site().labels[i]||'Dive'):''
  const way=id('way')
- way.hidden=ready||v.z>1||Math.abs(v.x)>.89||v.y>.74||v.y<-.67
+ way.hidden=ready
+ way.firstElementChild.textContent=v.z>1||Math.abs(v.x)>.9?(v.x>0?'▶':'◀'):'▼'
+ const edge=mobile ? .54 : .78
+ v.x=Math.min(edge,Math.max(-edge,v.x));v.y=Math.max(mobile ? -.30 : -.45,Math.min(mobile ? .33 : .52,v.y))
  way.style.left=(50+50*v.x)+'%';way.style.top=(50-50*v.y)+'%'
 }
 
@@ -413,6 +434,7 @@ function completeAction(){
  else enter(s+1)
 }
 function depart(){
+ lesson.stop()
  halt();ping();air(100,1.6,.32,1300)
  action=world.launch(s,{ping,air,tone,toast,mobile,recover,kit:recovered})
  id('beam').hidden=true;id('layer').textContent=''

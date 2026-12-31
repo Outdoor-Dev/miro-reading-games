@@ -12,6 +12,7 @@
 <script src="../record33.js?v=96aa20d" defer></script>
 <script type="module" src="main.js"></script>
 <script defer src="../check-in.js?v=preview1"></script>
+<link rel="stylesheet" href="../first-steps.css">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -72,7 +73,7 @@
 <div id="toast" role="status" hidden></div>
 <div id="prompt"></div>
 <div id="thumbs"><div id="stick" role="group" aria-label="Move. Slide up to walk forward."><i></i></div><div id="actions"><button id="sink" hidden type="button">↓ Down</button><button id="jump" type="button">Jump</button><button id="use" type="button">Use</button></div></div>
-<div id="comms"><div class="hero"><i></i><img alt=""></div><div><small></small><span aria-live="polite"></span><button id="repeat" aria-label="Replay this instruction" title="Replay this instruction"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/><path d="M10 10v6l5-3Z" fill="currentColor"/></svg></button></div></div>
+<div id="comms"><i id="gesture" aria-hidden="true"></i><div class="hero"><i></i><img alt=""></div><div><small></small><span aria-live="polite"></span><button id="repeat" aria-label="Replay this instruction" title="Replay this instruction"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/><path d="M10 10v6l5-3Z" fill="currentColor"/></svg></button></div></div>
 <div id="tally"><svg viewBox="0 0 24 24"><path fill="#44faff" d="M14 1 2 14h8l-1 9 13-14h-9z"/></svg><span id="points"></span><svg viewBox="0 0 24 24"><path fill="#ffca26" stroke="#fff9a3" d="M12 1 15 9 23 12 15 15 12 23 9 15 1 12 9 9Z"/></svg><b id="finds"></b></div>
 <div id="tools"><button id="controls" aria-label="Controls" title="Controls"><svg viewBox="0 0 24 24" fill="#603893" stroke="currentColor" stroke-width="1.8"><path d="M3 8Q4 4 9 6h6q5-2 6 2l2 10q-1 4-6-2H7q-5 6-6 2Z"/><path d="M5 11h6m-3-3v6"/><circle fill="#ff498d" stroke="#fff" cx="17" cy="10" r="1.2"/><circle fill="gold" stroke="gold" cx="15" cy="13" r=".9"/></svg></button><button id="leave" hidden>Back <kbd>Q</kbd></button><button id="hint" hidden aria-label="Hint"><svg viewBox="0 0 24 24" fill="#ffaf20" stroke="currentColor" stroke-width="2"><path d="M9 17C8 13 5 14 5 9a7 7 0 1 1 14 0c0 5-3 4-4 8zM9 21h6"/></svg>Hint <kbd>H</kbd></button><button id="padBtn" title="Scratchpad" aria-label="Scratchpad"><svg><use href="#write"/></svg> Scratchpad <kbd>P</kbd></button><button id="large" hidden>Enlarge</button><button id="avatar" aria-label="Character viewer and mission gear" title="Character and gear • B"><img alt=""></button></div>
 <div id="flash"></div><div id="keys">WASD &nbsp; Walk &nbsp; · &nbsp; Drag or arrows &nbsp; Look &nbsp; · &nbsp; E &nbsp; Use</div>

@@ -1,0 +1,52 @@
+#hud:not(.working) #comms{padding:8px 54px 8px 62px;min-height:62px;width:min(46vw,455px);bottom:max(5%,28px);background:#140c32e8}
+#hud:not(.working) #comms .hero,#gesture{position:absolute;left:7px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:2px solid #8ff7ec;background:radial-gradient(#593387,#201448);overflow:hidden}
+#hud:not(.working) #comms img{width:100%;height:100%;animation:none}
+#hud:not(.working) #comms.speaking .hero{box-shadow:0 0 9px #7ffff9}
+#hud.radioSmall:not(.working) #comms span,#gesture,#hud[data-lesson] #comms .hero,#hud[data-lesson] #keys{display:none}
+#hud.radioSmall:not(.working) #comms{width:max-content}
+#hud[data-lesson] #gesture{display:grid;place-items:center;color:#ffe371;font:700 28px/1 system-ui}
+#gesture::before{content:'↔'}
+#hud[data-lesson=walk] #gesture::before{content:'W';font-size:21px}
+.touch #hud[data-lesson=walk] #gesture::before{content:'↑';font-size:25px}
+#hud[data-lesson=walk] #stick{border-color:#ffe371;box-shadow:0 0 12px #ffe37188}
+@media(prefers-reduced-motion:no-preference){
+ #hud[data-lesson=look] #gesture::before{animation:panCue 1s ease-in-out infinite alternate}
+ #hud[data-lesson=walk] #gesture::before,#hud[data-lesson=walk] #stick:not(.held) i{animation:pressCue 1.3s ease-in-out infinite}
+ @keyframes panCue{from{translate:-6px}to{translate:6px}}
+ @keyframes pressCue{0%,100%{translate:0}55%,75%{translate:0 -36%}}
+}
+article .moveHelp{font-size:clamp(14px,1.55vw,19px);border:1px solid #835fb8;border-radius:12px;background:#100b2c99;margin:.6em auto;max-width:440px}
+article .moveHelp summary{cursor:pointer;color:var(--mint);line-height:44px}
+article .moveHelp div{padding:.35em .8em;display:grid;grid-template-columns:36% 1fr;gap:.6em;text-align:left}
+article .moveHelp div:last-of-type{padding-bottom:.8em}
+article .moveHelp b{color:var(--gold)}
+article .moveHelp button{margin:.15em 0 .75em;font-size:1em}
+body.touch #hud:not(.working) #comms{left:50%;transform:translateX(-50%);bottom:var(--sb);font-size:clamp(13px,1.65vw,17px);min-height:52px;width:min(52vw,460px);padding:5px 50px 5px 54px}
+body.touch #hud.radioSmall:not(.working) #comms{width:max-content}
+body.touch #hud:not(.working) #comms :is(.hero,#gesture){left:5px;width:40px;height:40px}
+body.touch #hud.racing #demonstration{top:calc(var(--st) + 54px);max-width:54%;white-space:normal;text-wrap:balance;font-size:clamp(13px,1.68vw,19px);padding:.35em .74em}
+body.touch #hud #transmission{top:calc(var(--st) + 53px);max-width:58vw}
+body.touch #hud.racing:has(#transmission:not([hidden])) :is(#demonstration,#toast){display:none}
+body.touch #hud:not(.working) #way span{font-size:12px;padding:2px 6px}
+@media(max-width:700px){
+ body.touch #hud:not(.working) #comms .hero{display:none}
+ body.touch #hud:not(.working):not([data-lesson]) #comms{padding-left:9px}
+ body.touch #hud:not(.working) #mission #layer{display:none}
+ body.touch #hud:not(.working) #mission{max-width:min(37vw,calc(100vw - 295px - var(--sl) - var(--sr)))}
+ body.touch #hud:not(.working) #tally{font-size:11px}
+}
+#pilotName{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#motionTip,#skipSteps{display:none}
+#hud[data-lesson] #comms>div:not(#motionTip){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;visibility:hidden}
+#hud[data-lesson]:not(.working) #comms #motionTip{display:block;font:inherit;line-height:1.18;color:white;text-align:left}
+#hud[data-lesson]:not(.working) #comms #skipSteps{display:block;position:absolute;right:3px;top:50%;transform:translateY(-50%);font-size:14px;min-height:44px;width:46px;padding:0;pointer-events:auto}
+#hud[data-lesson=use] #gesture::before{content:'E';font-size:21px}
+.touch #hud[data-lesson=use] #gesture::before{content:'✓'}
+#hud[data-lesson=use] #use{box-shadow:0 0 14px #ffe371}
+#hud[data-lesson] #guide span{display:none}
+body.touch #hud:not(.working,.trail,.rush,.base) #guide:has(#lesson){padding:5px 9px;font-size:14px}
+/* Reserve the corners for the stick and actions on narrow phones. */
+@media(max-width:700px) and (orientation:landscape){
+ body.touch #hud:not(.working)[data-lesson] #comms{width:calc(100vw - 284px - var(--sl) - var(--sr));min-width:200px;left:calc(50% + (var(--sl) - var(--sr))/2)}
+ body.touch #hud:not(.working)[data-lesson] #gesture{display:grid}
+}
