@@ -109,7 +109,7 @@ names.forEach((name,j)=>{
 })
 for(let g=2;g<=5;g++)button(id('grades'),'Grade '+g,()=>{
  grade=g;mark('grades',g-2);id('skill').disabled=false
- id('skill').replaceChildren(...Object.entries(choices(g)).map(([key,v])=>new Option(v,key)))
+ id('skill').replaceChildren(new Option('Choose a skill…',''),...Object.entries(choices(g)).filter(([key])=>key!=='mix').map(([key,v])=>new Option(v,key)),new Option('Mixed Practice','mix'))
 })
 id('agent').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()}
 id('enroll').onsubmit=e=>{

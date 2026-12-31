@@ -1,0 +1,125 @@
+#home{background-position:40% center}
+#headline h1{color:#ffe287;line-height:.91;text-shadow:0 5px #b4471c,0 10px #28102c,0 16px 21px #090329}
+#headline strong{color:#83fff6}
+#movie{background:linear-gradient(#10071f88,transparent 20% 70%,#10071fd9);border-block:5dvh solid #0f0820}
+#caption{position:absolute;bottom:11%;left:10%;width:80%;font:clamp(24px,4vw,64px) Title;text-align:center;text-shadow:0 4px #350c22,0 0 18px #110515;color:#ffed99}
+#hud.racing #jump:not([hidden]){display:block}
+#hud.working #instrument{display:flex;left:34%;width:62%;max-width:990px;height:68dvh;top:48%;padding:1.2vw;--hue:#ffcf67;background:linear-gradient(135deg,#363157,#101131 70%)}
+body #hud.working #guide{top:42%;left:2%;width:29%;max-width:29%;padding:.78em;text-align:left;transform:translateY(-50%);max-height:54vh;overflow:auto;pointer-events:auto}
+#instrument .bench{display:flex;align-items:stretch;gap:2%;flex:auto;min-height:0;background:#080d27;border-radius:12px;padding:1.2%}
+#instrument .diagram{min-width:0;width:55%;display:grid;place-items:center;font-size:1.15em;text-align:center;color:#ffdf82}
+#instrument .diagram svg,#instrument .pictures svg{width:100%;height:100%;max-width:none;max-height:none;min-height:0;overflow:visible}
+#instrument .diagram{grid-template: minmax(0,1fr)/minmax(0,1fr)}
+#instrument svg{pointer-events:auto;touch-action:none}
+#instrument circle[data-pin]{cursor:pointer;pointer-events:all}
+#instrument circle:not([data-pin]){pointer-events:none}
+#instrument .keys{display:flex;flex-flow:column;gap:5px;flex:1;min-width:0;justify-content:center;align-content:center;text-align:center}
+#instrument .keys button{font:clamp(14px,1.38vw,24px) Body;line-height:1.04;flex:1;min-height:0!important;max-height:70px;border-radius:9px}
+#instrument .keys button[aria-pressed=false]:hover{background:#393c60;border-color:#8089aa;box-shadow:0 3px #08091b;transform:none}
+#instrument button:focus-visible,#instrument circle:focus-visible{outline:3px dashed white}
+#instrument .keys.digits,#instrument .keys.pictures{display:grid;grid-template:repeat(4,1fr)/repeat(3,1fr)}
+#instrument .keys.pictures{grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+#instrument .keys.pictures button{max-height:100%;height:100%;padding:0}
+#instrument .keys.digits button{font-size:1.25em}
+#instrument .digits button:last-child{grid-column:span 2}
+#instrument footer button{height:clamp(36px,6vh,56px)}
+#instrument header output{font-size:.68em}
+#instrument:has(.turn) .diagram{width:70%}
+#hud.working #comms span{display:none}
+#hud.working #comms.compact{width:27vw;left:2%}
+#hud #transmission{pointer-events:none}
+#diveKit:before{content:'TREASURES';display:block;font-family:Title;color:gold}
+#hud #layer{color:#f4ce83}
+#hud.racing #demonstration{left:50%;top:18%;max-width:52%;text-align:center}
+#hud.racing #mission{border-color:#ffbd5d}
+#hud #keys{font-size:clamp(12px,1vw,18px)}
+#hud #track i.on{background:#ffca40}
+#sets svg{height:1.32em;width:1.32em;vertical-align:middle;margin-right:.25em}
+#sets label span{white-space:nowrap}
+#hud #instrument header{line-height:1}
+@media(max-height:550px) and (orientation:landscape){
+ #hud.working #instrument,.touch #hud.working #instrument{top:55%;height:78dvh;width:65%;left:33%;padding:7px;gap:4px}
+ #instrument .keys button{font-size:clamp(12px,3.6dvh,16px);padding:2px;max-height:48px}
+ body #hud.working #guide,.touch #hud.working #guide{top:45%;left:1.5%;width:29%;max-height:57dvh;transform:translateY(-50%);padding:.38em}
+ body #hud.working #guide strong{font-size:16px}
+ body #hud.working #guide span{font-size:13px}
+ #hud.working #comms.compact{width:29%;bottom:1%;font-size:12px}
+ #hud.working #comms .hero{display:none}
+ #hud.working #comms small{max-width:19vw;white-space:normal}
+ #instrument header output{font-size:13px}
+ #instrument footer button{min-height:34px!important}
+ #instrument .bench{padding:3px}
+ #hud.racing #demonstration{font-size:13px;top:23%;max-width:48%}
+}
+@media(orientation:portrait){
+ .touch #hud.working #guide,body #hud.working #guide{top:10%;left:4%;width:92%;max-width:92%;max-height:22%;transform:none}
+ #hud.working #instrument,.touch #hud.working #instrument{top:35%;left:3%;width:94%;height:49%;transform:none}
+ #hud.working #comms.compact{width:75%}
+ #sets svg{margin:0 auto;display:block}
+}
+#mummy{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;background:#18082088;z-index:55}
+#mummy div{width:min(60vw,62vh);text-align:center}
+#mummy svg{width:100%;overflow:visible;filter:drop-shadow(0 7px 1px #1a0e37aa)}
+#mummy b{display:block;color:gold;font:6vh Title;text-shadow:0 4px #28102a}
+#mummy i{position:absolute;inset:-60%;transform:scale(0);border-radius:40%;background:radial-gradient(#8f460b 1px,transparent 2px) 0 0/15px 17px,radial-gradient(#fff1ac 1px,transparent 3px) 0 0/27px 24px,radial-gradient(#fff297,#ffb93f 48%,#d9691a 65%,transparent 69%)}
+#mummy.aside{inset:auto 1% 0 auto;background:none;z-index:1}
+#mummy.aside div{width:10vh}
+#mummy.aside #wrap{display:none}
+body:has(#pad:not([hidden])) #mummy,body:has(#shade:not([hidden])) #mummy{display:none}
+#headline strong{font-size:min(4.7vw,7vh);line-height:1.25;white-space:nowrap}
+#home #headline h1{font-size:min(7.25vw,12vh)}
+@media(min-aspect-ratio:1/1) and (max-height:680px) and (min-height:540px){
+ body:not(.touch) #home #enroll{top:51%;transform:translate(-50%,-50%) scale(.92);padding:14px 20px}
+}
+@media(orientation:portrait){#home #headline h1{font-size:11vw}#home #headline strong{font-size:6vw}}
+#instrument .keys.pictures button[aria-pressed=true] svg{background:#1f2147;border-radius:5px}
+#instrument .keys.pictures button[aria-pressed=true]{border:4px solid var(--gold)}
+#instrument .keys button{white-space:normal}
+#hud.working #guide small{display:block}
+#hud #instrument:not([hidden]){pointer-events:auto}
+#hud.working #instrument[aria-busy=true]{pointer-events:none}
+#mummy svg{height:auto;display:block}
+#mummy.aside{right:1%;bottom:17%}
+#mummy.aside div{width:min(8vh,5vw)}
+#instrument .diagram svg{stroke:#68fff0;stroke-width:2}
+#instrument .keys button:disabled{opacity:.47}
+#instrument .bench:has(.diagram.number) .diagram,#instrument .bench:has(.diagram.turn) .diagram{width:63%}
+@media(orientation:landscape){
+ .touch #hud.working #instrument{transform:translateY(-50%)}
+}
+#instrument .scaleLabels text{stroke:#113455;stroke-width:1.5}
+#hud.racing.guardian #demonstration{left:50%;top:62%;font-size:clamp(14px,1.6vw,24px);padding:.28em .66em}
+.touch #hud.racing.guardian #demonstration{top:60%;max-width:46%}
+.starFlare{position:fixed;left:50%;top:50%;pointer-events:none}
+.starFlare i{position:absolute;font:5vmin Title;color:#ffe46d;text-shadow:0 0 10px orange;animation:scatter .86s ease-out both}
+@keyframes scatter{from{transform:rotate(var(--a)) translateY(-2vmin)}to{transform:rotate(var(--a)) translateY(-38vmin) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.starFlare{display:none}}
+/* Keep the check-in form scrollable under fixed sound controls. */
+@media(orientation:landscape) and (max-height:540px){
+ .touch:has(#home:not([hidden])) nav:not(#coach nav){right:auto;left:3%;top:calc(var(--st) + 36px)}
+ .touch #home #headline{top:25%}
+ .touch #home #heroes{bottom:1%;height:36%}
+}
+@media(orientation:portrait){
+ .touch #art{height:clamp(150px,39vw,256px)}
+ .touch #sets span:before{position:absolute;left:5px}
+}
+@media(orientation:landscape) and (max-width:800px){
+ #hud.working #tools #padBtn{font-size:0;width:44px;padding:0}
+ #hud.working #tools #padBtn svg{width:25px;height:25px}
+}
+#mummy.aside{left:23%;right:auto;bottom:18%;z-index:3}
+@media(orientation:portrait){#mummy.aside{left:4%;bottom:7%}}
+#mummy:not(.aside) b{position:fixed;bottom:4%;left:0;right:0;text-align:center}
+@media(orientation:landscape) and (max-height:540px){
+ .touch:has(#home:not([hidden])) #mixAudio{left:0;right:auto}
+}
+#mummy:not(.aside) div{width:min(100vw,106vh);height:80vh}
+#mummy.aside div{width:clamp(44px,10vh,92px);aspect-ratio:1}
+#mummy div canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 3px #250a31aa)}
+#mummy>canvas{position:absolute;inset:0;width:100%;height:100%}
+#mummy.aside{bottom:14%;left:21%;right:auto}
+@media(orientation:portrait){#mummy.aside{bottom:6%;left:1%}}
+
+article p.winGear{font-size:clamp(14px,2.1dvh,20px);color:#8dfff2;text-wrap:balance;line-height:1.3}
+@media screen and (max-width:1050px){.mc.mc-egypt .mc-nav{position:static;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}}

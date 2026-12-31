@@ -125,6 +125,7 @@ function details(parent,d){
    const item=add(detail,'section','mc-result')
    add(item,'b','',two(i+1)+'   /   '+r.name+'   ·   '+r.stage)
    add(item,'p','',r.prompt)
+   if(r.reference)add(item,'p','mc-sub','Diagram • '+r.reference)
    add(item,'div','','Answers in order  '+r.tries.join(' → ')+'     ·     Correct answer  '+r.correct)
    const notes=[count(r.tries.length,'attempt'),count(r.hints,'hint')]
    if(r.hints)notes.push((r.hintsBeforeFirst||0)+' before first try')

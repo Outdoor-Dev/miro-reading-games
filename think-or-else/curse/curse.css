@@ -1,0 +1,65 @@
+#home{background-image:linear-gradient(0deg,#0c061f,transparent 26%),linear-gradient(90deg,#04122a2b,#06213010,#0a0419d1),url(../egypt.webp)}
+#headline h1{font-size:min(7.4vw,12vh)}
+#movie video{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;transform:none}
+#movie #skip{top:auto;left:auto;right:max(3%,var(--sr));bottom:max(4%,var(--sb));min-height:44px;background:#100c2cda;border-color:#ffec99}
+#hud:not(.working) #mission{display:block!important}
+#hud:not(.working) #mission :is(#goal,#track){display:block}
+#hud:not(.working) #mission #track{display:flex;margin-top:5px}
+#hud.working :is(#reticle,#keys,#mission,#thumbs){display:none!important}
+#hud.working #guide{transform:translateY(-50%);top:44%;left:2%;max-width:33%}
+#instrument{--hue:#55f9e0}
+.touch #hud.working #guide{top:44%;left:max(8px,var(--sl));transform:translateY(-50%);max-height:54dvh}
+.touch #hud:not(.working) #mission{left:var(--sl);top:var(--st);font-size:11px;padding:5px 8px;max-width:32%}
+.touch #hud:not(.working) #mission #track{display:none}
+#hud #keys{white-space:pre-wrap}
+#hud.working #comms.compact{max-width:31vw}
+@media(max-height:520px){#instrument{padding:8px;font-size:14px;gap:6px}#instrument header{font-size:16px}.meter b{font-size:1.5em}#instrument .order button{padding:.08em;min-height:32px!important}}
+@media(orientation:portrait){
+#headline h1{font-size:12vw}
+.touch #hud.working #guide,body #hud.working #guide{top:62px;transform:none;max-width:96%;max-height:25dvh}
+.touch #hud.working #instrument,#hud.working #instrument{left:3%;width:94%;top:34%;height:46%;transform:none}
+}
+body:not(.touch) #hud:not(.working) #mission{top:58px;left:12px;font-size:14px}
+#instrument footer button[data-set=submit]{width:100%}
+body:has(#skipGag:not([hidden])) nav{visibility:hidden}
+#hud.racing :is(#way,#reticle){display:none}
+#hud.racing #prompt{bottom:23%}
+#shade:has(.podium){background:linear-gradient(135deg,#130b48dd,#28448391),url(../egypt.webp) center/cover}
+.touch #hud.racing #comms{font-size:13px}
+.touch #hud.racing #demonstration{top:18%}
+#hud:not(.working) #goal{font-size:1.12em}
+@media(max-height:500px){#hud:not(.working) #goal{font-size:1.03em}}
+#hud #keys{background:linear-gradient(90deg,transparent,#0c143bc9 23% 77%,transparent);padding:2px;font-family:system-ui,sans-serif}
+#demonstration{font-family:system-ui,sans-serif}
+#hud #tools #padBtn{white-space:nowrap}
+
+@keyframes buoy{to{transform:translate(-50%,-5px)}}
+#hud.racing #demonstration{top:12%;font-weight:bold;border-color:#64fff2;padding:.39em .84em;animation:buoy 1.2s ease-in-out infinite alternate}
+.touch #hud.racing #demonstration{top:17%;font-size:clamp(13px,1.8vw,18px)}
+@media(prefers-reduced-motion:reduce){#hud.racing #demonstration,#hud.swimming #demonstration{animation:none}}
+
+#demonstration.vector:before{content:'';display:inline-block;vertical-align:middle;margin-right:.54em;width:1.34em;height:1.34em;background:#fff26a;clip-path:polygon(0 39%,55% 39%,55% 7%,100% 50%,55% 93%,55% 61%,0 61%);transform:rotate(var(--heading))}
+.touch #hud.racing #toast{top:32%}
+#hud.racing #toast{top:23%;pointer-events:none}
+@media(max-height:400px){.touch #hud.racing #toast{top:31%;padding:.3em .58em;font-size:14px}}
+
+#hud #announce{pointer-events:auto}
+#hud #demoStar{position:relative}
+#hud #announce #demoStar em{position:static}
+#hud #announce #starBuddy img{height:min(14vh,68px)}
+#hud #announce :is(#repeatStar,#gotStar){min-height:42px;font-size:clamp(14px,2.3vh,20px)}
+#briefing .screen.empty{background:repeating-radial-gradient(circle at 50% 50%,#0b3144 0 19px,#154f65 20px 21px);border-color:#62dbef;text-shadow:0 2px 4px #000}
+#briefing .screen.empty b{font-size:1.06em}
+#transmission{position:absolute;top:14%;left:50%;transform:translateX(-50%);text-align:center;max-width:46vw;width:max-content;padding:.48em 1.18em;background:linear-gradient(105deg,#101a43eb,#221142ec);border:2px solid var(--mint);border-radius:18px;box-shadow:0 5px 0 #16083c99;pointer-events:none}
+#transmission small{display:block;color:var(--mint);font:clamp(12px,1.5vh,16px) Body;letter-spacing:.12em}
+#transmission b{font:clamp(19px,3.4vh,35px) Title;color:var(--gold)}
+#hud.racing #transmission{top:37%;max-width:65vw}
+#hud.working #transmission,#hud:has(#toast:not([hidden])):not(.racing) #transmission{display:none}
+@media(max-height:480px){
+ #hud #announce{padding:.38em 1.1em .65em}
+ #hud #announce #demoStar em{font-size:16vh}
+ #hud #announce #starBuddy img{height:11vh}
+ #transmission{top:17%;font-size:13px;padding:.35em .87em;max-width:40vw}
+ #briefing .screen.empty{padding:.65em .2em}
+}#sink{height:44px;min-width:62px;border-radius:22px;background:#073b54df;color:white;border:2px solid #54fff2;font:17px Title}
+#movie #caption{bottom:14%;left:6%;width:88%;font-size:clamp(19px,min(6vh,4vw),50px);text-wrap:balance}

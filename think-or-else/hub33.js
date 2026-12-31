@@ -1,3 +1,4 @@
+import {choices as geometry} from './curse/lessons.js'
 const $=x=>document.querySelector(x), all=x=>[...document.querySelectorAll(x)];
 function menu(open){$('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
@@ -16,10 +17,11 @@ const tabs=all('.tabs button'),grade=$('#grade'),skill=$('#skill'),level=$('#lev
 function filter(){
  const lang=tabs[2].getAttribute('aria-pressed')==='true';
  $('#later').hidden=!lang;$('.cards').hidden=lang;skill.parentElement.hidden=lang;
- all('#missions article').forEach((card,i)=>{card.hidden=skill.selectedIndex>0&&skill.selectedIndex!==i+1;card.querySelector('.grades').textContent=grade.value?'Grade '+grade.value:'Grades 2–5'});
+ all('#missions article').forEach((card,i)=>{card.hidden=!!skill.value&&skill.value!==card.dataset.topic;card.querySelector('.grades').textContent=grade.value?'Grade '+grade.value:'Grades 2–5'});
  for(const play of all('[data-game]'))play.href=missionURL(play.dataset.game,grade.value)
 }
 const missions={
+ pharaoh:{path:'curse/',sets:['Scarab','Sphinx','Cobra']},
  area51:{path:'crash/',sets:['Cosmic','Lunar','Eclipse']},
  bermuda:{path:'sea/',sets:['Reef','Abyss','Atlantis']}
 }
@@ -32,8 +34,7 @@ function missionURL(game,g,focus,set){
 }
 function practice(game,g){
  if(game==='area51'&&g<4)return {mix:'Fraction adventure'}
- const choices=options33(game,g)
- if(game==='bermuda')return choices
+ const choices=game==='pharaoh'?geometry(g):window.options33(game,g)
  const {mix,...skills}=choices
  return {...skills,mix:'Mixed Practice'}
 }

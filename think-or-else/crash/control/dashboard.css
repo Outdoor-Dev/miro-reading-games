@@ -169,3 +169,4 @@
 @media screen and (max-width:760px){
  .mc .mc-head{background-image:linear-gradient(90deg,#130e29e6,#110d2499),linear-gradient(0deg,var(--bg),transparent 70%),var(--mc-scene,none)}
 }
+.mc-egypt{--mc-scene:url(../../egypt.webp)}

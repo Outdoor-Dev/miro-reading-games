@@ -1,0 +1,29 @@
+// Shared language keys. Each tip is also available independently from the hint panel.
+export const lessons={
+ shapes:['Shapes & attributes','A vertex is a corner where two sides meet.','Trace the outline. Start at one corner and count each straight side once.','Check the corners and side lengths. A square needs four equal sides and four square corners.'],
+ edge:['Edges & corners','Closed means the path joins back to its starting point.','Trace from one end. Check for gaps and curves before counting straight sides.','Look at each outline. Does the last edge meet the first? Does every edge stay straight?'],
+ draw:['Drawing figures','Use the dots as corners. A straightedge joins them.','Plan the outline before you draw. Count each corner only once.','Follow the rim in order. Close the outline without crossing any sides.'],
+ symmetry:['Mirror lines','A mirror line folds a shape into two matching halves.','Imagine folding on the line. Each corner must land on a matching corner.','Check the distances on both sides of the fold. Equal areas alone are not enough.'],
+ lines:['Points, lines & rays','A dot marks a point. An arrow means the path keeps going.','A segment has two endpoints. A ray has one endpoint. A line continues both ways.','Follow both ends of the path. Count the arrows and the endpoints separately.'],
+ paths:['Line relationships','Parallel lines never meet. Intersecting lines cross.','Perpendicular lines cross at a square corner. Imagine sliding the corner of a book into the gap.','Extend both paths in your mind. If they cross, check whether the corner is square.'],
+ quad:['Quadrilaterals','A quadrilateral has four straight sides. Check which opposite sides run parallel.','A rectangle has four square corners. A rhombus has four equal sides. A square has both.','Compare each pair of opposite sides. Check corner angles and side lengths before choosing.'],
+ types:['Classifying angles','An angle measures a turn. A square corner is ninety degrees. A straight turn is one hundred eighty.','Acute is smaller than a square corner. Obtuse is bigger but less than a straight turn.','Follow the gold arc. A reflex turn goes beyond straight but stops short of a full turn.'],
+ measure:['Measuring angles','The center of the protractor goes on the vertex. Start at zero on the right.','Follow the numbered scale from the first ray toward the second. Long marks count by tens.','Count past the last numbered mark, one degree per small tick. Check the size against a right angle.'],
+ estimate:['Estimating angles','Use a square corner as a ninety degree reference.','Half a square corner is forty five degrees. A third is thirty.','Compare the turn with a half turn, a quarter turn and half a quarter turn.'],
+ turn:['Drawing angles','Keep one ray at zero. Move the other ray to set the turn.','Read from zero on the right. Each numbered step adds ten degrees.','Check where the moving ray crosses the scale. Use the small steps to fine tune it.'],
+ sum:['Adding angles','Two turns that meet without overlapping make one larger turn.','A twenty degree turn and a thirty degree turn together make fifty degrees.','Find the two neighboring arcs. Combine their measures to get the whole turn.'],
+ unknown:['Missing angles','The two smaller angles together make the full angle. The letter stands for a missing part.','If the total is seventy degrees and one part is twenty, subtract twenty from seventy.','Check your equation. The known part plus the missing part must equal the whole.'],
+ triangle:['Triangle families','Classify sides by matching lengths. Classify angles by comparing the widest corner to ninety degrees.','Three equal sides make an equilateral triangle. At least two make it isosceles. Scalene means no equal sides.','Check the largest angle. Acute triangles have three acute angles. A right or obtuse angle changes the family.'],
+ family:['Shared properties','A figure can belong to more than one family. Every required property must hold.','For example, every square is a rectangle because it has four right angles.','Check the reason as well as the name. Do all the sides and corners satisfy the rule?'],
+ solid:['Solid figures','Look for flat bases, curved surfaces and an apex. An apex is a point where the sides meet.','A prism has two matching parallel bases. A pyramid has one base and triangular sides that meet at the top.','Trace the base. Check for a circle or straight edges. Look for a matching base on the other end.'],
+ axes:['Axes & origin','The axes are number lines. Their zero marks meet at the origin.','The horizontal axis measures the first number. The vertical axis measures the second.','Start where both axes meet. Trace across and then up, checking the value of one step.'],
+ map:['Plotting coordinates','An ordered pair tells you how far right to go, then how far up.','For the point three, two, start at zero, go right three units and up two.','Check the spacing on each axis. Find the vertical line through the first value and the horizontal line through the second.'],
+ context:['Reading coordinates','Read the map key first. Each number in a pair describes a different quantity.','Follow the point down to read its horizontal value. Follow it left to read its vertical value.','Check which quantity the question asks for and what one grid step represents.']
+}
+export const choices=g=>({mix:'Mixed Practice',...({
+ 2:{shapes:'Shapes & attributes',symmetry:'Lines of symmetry'},
+ 3:{lines:'Points & lines',quad:'Quadrilaterals',symmetry:'Lines of symmetry'},
+ 4:{types:'Angle types',measure:'Protractor skills',unknown:'Missing angles'},
+ 5:{triangle:'Triangle & quadrilateral families',solid:'Solid figures',map:'Coordinate maps'}
+})[g]})
+export const practice=Object.fromEntries(Object.entries(lessons).map(([k,v])=>[k,'Try a fresh example of '+v[0].toLowerCase()+'. Ask the student to show this strategy. '+v[2]]))

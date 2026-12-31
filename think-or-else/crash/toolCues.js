@@ -2,7 +2,7 @@ import {helpCue,writeCue,notepad} from './supportText.js'
 
 // Only point to tools. Actual teaching, recording help and grading stay in
 // the question handlers. The invitation never takes focus or opens a panel.
-const calculation=new Set(['plus','minus','mixed','times','divide','share','packs','mixedSum','decompose','plusLike','minusLike','plusUnlike','minusUnlike','total','pay','cost','sum'])
+const calculation=new Set(['unknown','sum','plus','minus','mixed','times','divide','share','packs','mixedSum','decompose','plusLike','minusLike','plusUnlike','minusUnlike','total','pay','cost','sum'])
 export function toolCues(append){
  let introduced=false,timer,lit
  const spoken=new Set()
